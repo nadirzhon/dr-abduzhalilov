@@ -7,340 +7,413 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta id="metaDesc" name="description" content="Dr. Abduzhalilov’s dental clinic in Uch-Korgon, Kyrgyzstan: cavity treatment, dental implants, fixed prosthetics, oral surgery. Book online, service in Kyrgyz, Uzbek, Russian and English.">
 <meta property="og:type" content="website"><meta property="og:title" content="Dentist Abduzhalilov — dental clinic in Uch-Korgon | Implants, treatment, prosthetics"><meta property="og:description" content="Dr. Abduzhalilov’s dental clinic in Uch-Korgon, Kyrgyzstan: cavity treatment, dental implants, fixed prosthetics, oral surgery. Book online, service in Kyrgyz, Uzbek, Russian and English."><meta property="og:image" content="https://autonoma.uk/dr-abduzhalilov/b/img/doctor.jpg">
-<meta name="theme-color" content="#0A262E">
+<meta name="theme-color" content="#F2F4F7">
 <link rel="canonical" href="https://autonoma.uk/dr-abduzhalilov/b/en.html">
 <link rel="alternate" hreflang="ru" href="https://autonoma.uk/dr-abduzhalilov/b/index.html"><link rel="alternate" hreflang="ky" href="https://autonoma.uk/dr-abduzhalilov/b/ky.html"><link rel="alternate" hreflang="uz" href="https://autonoma.uk/dr-abduzhalilov/b/uz.html"><link rel="alternate" hreflang="en" href="https://autonoma.uk/dr-abduzhalilov/b/en.html"><link rel="alternate" hreflang="x-default" href="https://autonoma.uk/dr-abduzhalilov/b/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&family=Onest:wght@300..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400..700&family=Golos+Text:wght@400..700&family=JetBrains+Mono:wght@500..600&display=swap">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dentist", "name": "Dr. Abduzhalilov — Dentist", "image": "https://autonoma.uk/dr-abduzhalilov/b/img/doctor.jpg", "url": "https://autonoma.uk/dr-abduzhalilov/b/", "medicalSpecialty": "Dentistry", "address": {"@type": "PostalAddress", "addressLocality": "Uch-Korgon", "addressCountry": "KG"}, "availableLanguage": ["Kyrgyz", "Uzbek", "Russian", "English"], "founder": {"@type": "Physician", "name": "Dr. Abduzhalilov", "medicalSpecialty": "Dentistry"}}</script>
 <style>
 [hidden]{display:none!important}
-/* Layout concept: тёмный «хирургический» hero с аркой-портретом доктора → светлые секции на холодной бумаге; единственный тёплый акцент (золото) только у скидок. */
+/* Art direction «Под лупой / Under the loupe».
+   Палитра взята из реальных фото: холодный белый кабинета (paper), голубой хирургический халат (scrub),
+   оранжевый коффердам (dam — единственный тёплый акцент: CTA, указатель линзы), глубокий тёмно-синий (ink/night).
+   Фирменный приём — линза-лупа над портретом врача + шкала зубной формулы (FDI 18…28) как мерная линейка. */
+@property --lx{syntax:'<percentage>';inherits:true;initial-value:55.5%}
+@property --ly{syntax:'<percentage>';inherits:true;initial-value:30.5%}
+@property --lr{syntax:'<length>';inherits:true;initial-value:0px}
 :root{
-  --ink:#0A262E; --ink-2:#2E4D56; --muted:#5B7880;
-  --teal:#0D7C86; --teal-d:#0A5F68; --aqua:#3DD9C6;
-  --paper:#F7FBFB; --mist:#E8F2F3; --line:#D3E3E5; --card:#FFFFFF;
-  --gold:#B8903A; --gold-bg:#FBF3E0; --err:#B4361C;
-  --f-d:'Literata','Times New Roman',serif; --f-b:'Onest','Segoe UI',system-ui,sans-serif;
-  --r:18px; --r-lg:28px; --shadow:0 18px 50px -24px rgba(10,38,46,.35);
+  --paper:#F2F4F7; --card:#FFFFFF; --ink:#0E1A2B; --ink-2:#37465C; --muted:#5A6779; --line:#D8DEE6; --line-2:#C4CCD7;
+  --scrub:#2C5FBF; --scrub-d:#1F4A9A; --tint:#E3ECFA; --sky:#8DB4F2;
+  --dam:#F26419; --dam-d:#D9520B; --dam-ink:#B54708; --dam-bg:#FDEBDF;
+  --night:#0E1A2B; --night-2:#16263D; --on-night:#A9B6C8; --err:#B4261C;
+  --f-d:'Geologica','Golos Text','Segoe UI',system-ui,sans-serif;
+  --f-b:'Golos Text','Segoe UI',system-ui,-apple-system,sans-serif;
+  --f-m:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+  --gut:clamp(16px,4vw,40px); --r-s:6px; --r:10px; --r-lg:16px;
+  --sh:0 1px 2px rgba(14,26,43,.06),0 12px 32px -18px rgba(14,26,43,.28);
+  --e-out:cubic-bezier(.22,1,.36,1); --e-io:cubic-bezier(.65,0,.35,1);
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-b);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-@media(min-width:900px){body{padding-left:0;padding-right:0}}
+html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-b);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:var(--f-d);font-weight:500;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--f-d);font-weight:600;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.025em;overflow-wrap:break-word;hyphens:auto}
 p{margin:0}
-.wrap{width:100%;max-width:1180px;margin-inline:auto}
-@media(min-width:900px){.wrap{padding-inline:32px}}
+.wrap{width:100%;max-width:1280px;margin-inline:auto;padding-inline:var(--gut)}
 .sr{position:absolute;left:-9999px}
 .skip:focus{left:8px;top:8px;z-index:99;background:#fff;padding:8px 12px;border-radius:8px}
-:focus-visible{outline:3px solid var(--aqua);outline-offset:3px;border-radius:6px}
-.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--teal)}
-.sec{padding-block:clamp(56px,8vw,104px)}
-.sec h2{font-size:clamp(1.9rem,4vw,3rem)}
-.sec-head{display:grid;gap:12px;max-width:640px;margin-bottom:clamp(28px,4vw,48px)}
-.sec-head p{color:var(--ink-2)}
-.alt{background:var(--mist)}
+:focus-visible{outline:3px solid var(--scrub);outline-offset:3px;border-radius:4px}
+
+/* eyebrow = мерная метка: оранжевый штрих + номер раздела моноширинным */
+body{counter-reset:sec}
+.eyebrow{display:flex;align-items:center;gap:10px;font:500 .74rem/1.3 var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--dam);flex:none}
+.sec-head .eyebrow::before,.about-copy .eyebrow::before{counter-increment:sec;content:counter(sec,decimal-leading-zero);width:auto;height:auto;background:none;color:var(--ink);padding-right:10px;border-right:1px solid var(--line-2)}
+.sec{padding-block:clamp(64px,9vw,128px)}
+.sec h2{font-size:clamp(2.05rem,1.3rem + 3.2vw,3.6rem)}
+.sec-head{display:grid;gap:14px;max-width:760px;margin-bottom:clamp(32px,4.5vw,56px)}
+.sec-head p:not(.eyebrow){color:var(--ink-2);font-size:1.06rem;max-width:56ch}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.dark{background:var(--night);color:#fff}
+.dark .eyebrow{color:var(--on-night)}
+.dark .sec-head .eyebrow::before{color:#fff;border-color:rgba(255,255,255,.25)}
+.dark .note{color:var(--on-night)}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid transparent;font:600 1rem var(--f-b);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s,border-color .2s;white-space:nowrap}
-.btn:hover{transform:translateY(-2px)}
-.btn-primary{background:var(--aqua);color:var(--ink);box-shadow:0 10px 30px -10px rgba(61,217,198,.7)}
-.btn-primary:hover{box-shadow:0 14px 34px -8px rgba(61,217,198,.85)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:var(--r-s);border:1.5px solid transparent;font:600 1rem/1.2 var(--f-b);text-decoration:none;cursor:pointer;transition:background .2s var(--e-out),color .2s,border-color .2s,transform .2s var(--e-out);white-space:nowrap;position:relative}
+.btn-primary{background:var(--dam);color:var(--ink)}
+.btn-primary svg{transition:transform .3s var(--e-out)}
 .btn-dark{background:var(--ink);color:#fff}
-.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
-.btn-ghost:hover{background:rgba(255,255,255,.1)}
-.btn-line{border-color:var(--line);background:#fff;color:var(--ink)}
-.btn-line:hover{border-color:var(--teal)}
+.btn-ghost{border-color:var(--line-2);color:var(--ink);background:transparent}
+.btn-line{border-color:var(--line-2);background:#fff;color:var(--ink)}
+@media(hover:hover) and (pointer:fine){
+  .btn-primary:hover{background:#FF7A33}
+  .btn-primary:hover svg{transform:translateX(4px)}
+  .btn-dark:hover{background:var(--scrub-d)}
+  .btn-ghost:hover,.btn-line:hover{border-color:var(--ink)}
+}
+.btn:active{transform:translateY(1px)}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn-xl{min-height:58px;padding:0 28px;font-size:1.06rem}
 
 /* header */
-.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(10,38,46,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)))}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:41}
-.hd-in{display:flex;align-items:center;gap:20px;min-height:68px;max-width:1180px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
-@media(min-width:900px){.hd-in{padding-inline:32px}.hd{margin-inline:0}}
+.hd{position:sticky;top:0;z-index:40;background:rgba(242,244,247,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(14,26,43,.08);padding-top:env(safe-area-inset-top,0px)}
+.hd-in{display:flex;align-items:center;gap:clamp(10px,1.6vw,22px);min-height:64px;max-width:1280px;margin-inline:auto;padding-inline:var(--gut)}
 .logo,.logo span,.nav a{white-space:nowrap}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
-.logo svg{width:38px;height:38px;flex:none}
-.logo b{display:block;font:500 1.12rem var(--f-d);line-height:1.1}
-.logo small{display:block;font-size:.72rem;color:#9CC3C8;letter-spacing:.04em}
-.nav{display:none;gap:18px;font-size:.9rem}
-.nav a{text-decoration:none;color:#CFE4E7;transition:color .2s}
-.nav a:hover{color:#fff}
-.langs{display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
-.langs button{border:0;background:none;color:#B5D2D6;font:600 .74rem var(--f-b);padding:7px 9px;border-radius:999px;cursor:pointer;letter-spacing:.04em}
-.langs button[aria-pressed=true]{background:var(--aqua);color:var(--ink)}
-.hd .btn{min-height:42px;padding:0 18px;font-size:.9rem}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;min-width:0;flex:0 1 auto}
+.logo svg{width:36px;height:36px;flex:none}
+.logo span{min-width:0;overflow:hidden}
+.logo b{display:block;font:600 .98rem/1.1 var(--f-d);letter-spacing:-.01em;white-space:normal;width:min-content;min-width:0}
+@media(min-width:560px){.logo b{width:auto;white-space:nowrap}}
+.logo small{display:none;font:500 .66rem/1.3 var(--f-m);color:var(--muted);letter-spacing:.04em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis}
+.nav{display:none;gap:20px;font-size:.92rem}
+@media(min-width:560px){.logo small{display:block}}
+@media(max-width:1599px){.nav a:nth-child(4){display:none}}
+@media(max-width:380px){.hd-in{gap:8px}.logo{gap:8px}.logo svg{width:30px;height:30px}.logo b{font-size:.9rem}.langs button{min-width:30px;padding:0 4px}}
+.nav a{text-decoration:none;color:var(--ink-2);padding:8px 0;background:linear-gradient(var(--dam),var(--dam)) 0 100%/0 2px no-repeat;transition:background-size .3s var(--e-out),color .2s}
+.nav a:hover{color:var(--ink);background-size:100% 2px}
+.langs{display:flex;border:1px solid var(--line-2);border-radius:var(--r-s);padding:1px;flex:none}
+.langs button{border:0;background:none;color:var(--ink-2);font:500 .72rem var(--f-m);min-width:32px;min-height:44px;padding:0 6px;border-radius:4px;cursor:pointer;letter-spacing:.02em}
+.langs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.hd .btn{min-height:44px;padding:0 18px;font-size:.92rem}
+.hd-cta{display:none!important}
+@media(min-width:760px){.hd-cta{display:inline-flex!important}}
 .hd-cab{display:none}
-@media(min-width:1180px){.hd-cab{display:inline-flex;align-items:center;gap:8px;padding:0 14px}}
+@media(min-width:1360px){.hd-cab{display:inline-flex;align-items:center;gap:8px;padding:0 14px}}
 .hd-cab span{display:none}
 @media(min-width:1560px){.hd-cab span{display:inline}}
-.burger{display:grid;place-items:center;width:42px;height:42px;border:0;background:rgba(255,255,255,.08);border-radius:12px;color:#fff;cursor:pointer}
-.mnav{display:none;background:var(--ink);padding:8px max(16px,env(safe-area-inset-left,0px)) 20px;border-top:1px solid rgba(255,255,255,.1)}
-.mnav.open{display:grid;gap:4px}
-.mnav a{color:#E3F1F2;text-decoration:none;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
-@media(min-width:1180px){.nav{display:flex}.burger,.mnav{display:none!important}}
+.burger{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-2);background:transparent;border-radius:var(--r-s);color:var(--ink);cursor:pointer;flex:none}
+.mnav{display:none;padding:8px var(--gut) 24px;border-top:1px solid var(--line);background:var(--paper)}
+.mnav.open{display:grid;animation:drop .35s var(--e-out)}
+.mnav a{color:var(--ink);text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line);font:600 1.15rem var(--f-d);letter-spacing:-.01em}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+@media(min-width:1360px){.nav{display:flex}.burger,.mnav{display:none!important}.logo{flex:none}}
 
 /* hero */
-.hero{background:radial-gradient(900px 520px at 78% 30%,rgba(61,217,198,.22),transparent 60%),radial-gradient(700px 500px at 5% 100%,rgba(13,124,134,.35),transparent 60%),var(--ink);color:#fff;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-block:clamp(36px,6vw,72px) 0;overflow:hidden}
-@media(min-width:900px){.hero{margin-inline:0}}
-.hero-grid{display:grid;gap:36px;align-items:end;padding-inline:max(16px,env(safe-area-inset-left,0px))}
-@media(min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr;padding-inline:32px}}
-.hero-copy{display:grid;gap:22px;align-self:center;padding-bottom:clamp(8px,4vw,56px)}
-.hero .eyebrow{color:var(--aqua)}
-.hero h1{font-size:clamp(2.3rem,6vw,4.4rem);font-weight:400}
-.hero .lead{font-size:1.1rem;color:#BFD9DC;max-width:520px}
+.hero{padding-block:clamp(16px,4vw,56px) clamp(40px,5vw,72px);position:relative}
+.hero-grid{display:grid;gap:28px}
+.hero-copy{display:grid;gap:20px;align-content:center}
+.hero h1{font-size:clamp(2.3rem,1.2rem + 4vw,4.4rem);line-height:1;letter-spacing:-.04em;max-width:14ch;hyphens:manual}
+.hero .lead{font-size:clamp(1.04rem,.98rem + .3vw,1.2rem);color:var(--ink-2);max-width:46ch}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.chips li{font-size:.84rem;padding:7px 14px;border:1px solid rgba(255,255,255,.2);border-radius:999px;color:#D5E8EA}
-.hero-photo{position:relative;margin:0;justify-self:center;width:min(100%,400px)}
-.arch{border-radius:200px 200px 0 0;overflow:hidden;aspect-ratio:3/4.1;background:#CFD8DB;box-shadow:0 -10px 80px rgba(61,217,198,.25)}
-.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-.glass{position:absolute;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:rgba(10,38,46,.7);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:.86rem;font-weight:500;max-width:210px}
-.glass i{width:10px;height:10px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 5px rgba(61,217,198,.25);flex:none}
-.g1{left:-4px;top:30%}
-.g2{right:-4px;bottom:9%}
-@media(min-width:900px){.g1{left:-44px}.g2{right:-30px}}
+.hero .cta-row{margin-top:6px}
+.free{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.98rem}
+.free i{width:10px;height:10px;border-radius:50%;background:var(--dam);box-shadow:0 0 0 4px var(--dam-bg);flex:none}
+.hero-photo{position:relative;margin:0;order:-1;aspect-ratio:10/9;border-radius:var(--r-lg);overflow:hidden;background:#DADFE5;--lx:55.5%;--ly:30.5%;--lr:clamp(58px,17vw,88px);isolation:isolate}
+.arch,.lens{position:absolute;inset:0}
+.arch img,.lens img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.lens{clip-path:circle(var(--lr) at var(--lx) var(--ly));animation:lensIn 1.1s .45s var(--e-out) both}
+.lens img{transform:scale(2.1);transform-origin:var(--lx) var(--ly)}
+.ring{position:absolute;left:var(--lx);top:var(--ly);width:calc(var(--lr)*2 + 14px);height:calc(var(--lr)*2 + 14px);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;animation:lensIn 1.1s .45s var(--e-out) both;
+  background:repeating-conic-gradient(from -1deg,#fff 0 2deg,transparent 2deg 15deg);
+  -webkit-mask:radial-gradient(circle,transparent calc(var(--lr) + 1px),#000 calc(var(--lr) + 2px),#000 calc(var(--lr) + 7px),transparent calc(var(--lr) + 8px));
+          mask:radial-gradient(circle,transparent calc(var(--lr) + 1px),#000 calc(var(--lr) + 2px),#000 calc(var(--lr) + 7px),transparent calc(var(--lr) + 8px))}
+.ring::after{content:"";position:absolute;left:50%;top:0;width:3px;height:9px;margin-left:-1.5px;background:var(--dam)}
+.lens::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.hero-photo::before{content:"";position:absolute;left:var(--lx);top:var(--ly);width:calc(var(--lr)*2);height:calc(var(--lr)*2);transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 2px #fff,0 18px 40px -10px rgba(14,26,43,.55);z-index:2;pointer-events:none;animation:lensIn 1.1s .45s var(--e-out) both}
+.ring,.lens{z-index:2}
+.hero-photo:not(.live){transition:--lx .8s var(--e-out),--ly .8s var(--e-out)}
+@keyframes lensIn{from{--lr:0px;opacity:0}to{opacity:1}}
+.vf{position:absolute;inset:12px;pointer-events:none;z-index:3;
+  background:linear-gradient(#fff,#fff) 0 0/18px 1.5px,linear-gradient(#fff,#fff) 0 0/1.5px 18px,linear-gradient(#fff,#fff) 100% 0/18px 1.5px,linear-gradient(#fff,#fff) 100% 0/1.5px 18px,linear-gradient(#fff,#fff) 0 100%/18px 1.5px,linear-gradient(#fff,#fff) 0 100%/1.5px 18px,linear-gradient(#fff,#fff) 100% 100%/18px 1.5px,linear-gradient(#fff,#fff) 100% 100%/1.5px 18px;background-repeat:no-repeat;opacity:.9}
+.cap{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:space-between;gap:12px;padding:44px 22px 20px;background:linear-gradient(transparent,rgba(14,26,43,.62));color:#fff;font:500 .68rem/1.3 var(--f-m);letter-spacing:.06em;text-transform:uppercase}
+.cap-l{display:flex;align-items:center;gap:8px}
+.cap-l::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dam)}
+.cap-r{text-align:right;opacity:.85}
+@media(min-width:900px){
+  .hero{padding-top:clamp(28px,3.4vw,52px)}
+  .hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(40px,5vw,88px);align-items:stretch}
+  .hero-photo{order:0;aspect-ratio:738/980;align-self:center;width:100%;--ly:32%;--lr:clamp(70px,7vw,104px)}
+  .arch img,.lens img{object-position:50% 0}
+  .hero-copy{gap:26px;padding-block:24px}
+}
+/* hero load choreography (CSS only — content visible without JS) */
+.hero-copy>*{animation:up .9s var(--e-out) both}
+.hero-copy>:nth-child(2){animation-delay:.08s}.hero-copy>:nth-child(3){animation-delay:.16s}.hero-copy>:nth-child(4){animation-delay:.24s}.hero-copy>:nth-child(5){animation-delay:.32s}
+.hero-photo{animation:fade 1s var(--e-out) both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes fade{from{opacity:0;transform:scale(1.015)}}
 
-/* stats */
-.stats{background:var(--ink);color:#fff;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));border-top:1px solid rgba(255,255,255,.1)}
-@media(min-width:900px){.stats{margin-inline:0}}
-.stats ul{list-style:none;margin:0;padding:28px max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:1fr 1fr;gap:24px 16px;max-width:1180px;margin-inline:auto}
-@media(min-width:900px){.stats ul{grid-template-columns:repeat(4,1fr);padding-inline:32px}}
-.stats b{display:block;font:400 clamp(2rem,4vw,2.9rem) var(--f-d);color:var(--aqua);line-height:1}
-.stats span{font-size:.86rem;color:#A9C6CA;display:block;margin-top:6px;max-width:220px}
+/* stats = мерная линейка с номерами зубов */
+.stats{max-width:1280px;margin-inline:auto;padding-inline:var(--gut)}
+.ruler{height:22px;border-top:1.5px solid var(--ink);background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 12px) 0 0/100% 7px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px 60px) 0 0/100% 13px no-repeat;opacity:.9}
+.stats ul{list-style:none;margin:0;padding:16px 0 clamp(48px,6vw,80px);display:grid;grid-template-columns:1fr 1fr;gap:28px 20px}
+@media(min-width:900px){.stats ul{grid-template-columns:repeat(4,1fr);gap:32px}}
+.stats li{display:grid;gap:8px;align-content:start}
+.stats b{display:block;font:600 clamp(2.2rem,1.6rem + 2.4vw,3.6rem)/1 var(--f-d);letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.stats li:nth-child(2) b,.stats li:nth-child(3) b{color:var(--scrub)}
+.stats span{font-size:.9rem;color:var(--ink-2);max-width:26ch;line-height:1.45}
 
 /* about */
-.about-grid{display:grid;gap:40px}
-@media(min-width:900px){.about-grid{grid-template-columns:1fr 1fr;gap:72px}}
-.about-copy{display:grid;gap:18px;color:var(--ink-2);align-content:start}
+.about-grid{display:grid;gap:48px}
+@media(min-width:900px){.about-grid{grid-template-columns:1fr 1fr;gap:96px}}
+.about-copy{display:grid;gap:20px;color:var(--ink-2);align-content:start;font-size:1.06rem}
 .about-copy h2{color:var(--ink)}
-blockquote{margin:12px 0 0;padding:0 0 0 22px;border-left:3px solid var(--aqua);font:italic 400 1.35rem/1.45 var(--f-d);color:var(--ink)}
-.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.tl li{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+blockquote{margin:16px 0 0;padding:28px 0 0;border-top:1.5px solid var(--ink);font:500 clamp(1.3rem,1.1rem + .9vw,1.75rem)/1.3 var(--f-d);letter-spacing:-.015em;color:var(--ink);position:relative}
+blockquote::before{content:"";position:absolute;left:0;top:-1.5px;width:56px;height:4px;background:var(--dam)}
+.tl{list-style:none;margin:0;padding:0;display:grid;position:relative}
+.tl li{display:grid;grid-template-columns:minmax(76px,104px) 1fr;gap:18px;padding:26px 0;border-top:1px solid var(--line)}
 .tl li:last-child{border-bottom:1px solid var(--line)}
-.tl time{font:500 1.05rem var(--f-d);color:var(--teal)}
-.tl h3{font:600 1.02rem var(--f-b);letter-spacing:0}
-.tl p{color:var(--muted);font-size:.92rem;margin-top:2px}
+.tl time{font:500 .9rem/1.6 var(--f-m);color:var(--scrub);letter-spacing:.02em}
+.tl h3{font:600 1.12rem/1.3 var(--f-d);letter-spacing:-.01em}
+.tl p{color:var(--muted);font-size:.95rem;margin-top:4px}
 
-/* services */
-.cards{display:grid;gap:16px}
-@media(min-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:960px){.cards{grid-template-columns:repeat(3,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:grid;gap:12px;align-content:start;transition:transform .25s,box-shadow .25s,border-color .25s}
-.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--teal)}
-.card svg{width:44px;height:44px;color:var(--teal)}
-.card h3{font:600 1.12rem var(--f-b);letter-spacing:0}
-.card p{color:var(--ink-2);font-size:.95rem}
+/* prices — прайс-лист как медицинская спецификация, без карточек */
+.cur{display:inline-flex;gap:2px;border:1px solid var(--line-2);border-radius:var(--r-s);padding:3px;margin-bottom:clamp(24px,3vw,40px);background:var(--card)}
+.cur button{border:0;background:none;font:500 .8rem var(--f-m);min-height:44px;padding:0 16px;border-radius:4px;cursor:pointer;color:var(--ink-2);letter-spacing:.04em}
+.cur button[aria-pressed=true]{background:var(--ink);color:#fff}
+.pgrid{display:grid;gap:44px;counter-reset:pc}
+@media(min-width:900px){.pgrid{grid-template-columns:1fr 1fr;gap:56px 64px}}
+.pcat{counter-increment:pc;border-top:1.5px solid var(--ink);padding-top:16px}
+.pcat h3{font:600 1.35rem/1.2 var(--f-d);letter-spacing:-.02em;margin-bottom:10px;display:flex;align-items:baseline;gap:12px}
+.pcat h3::before{content:counter(pc,decimal-leading-zero);font:500 .74rem var(--f-m);color:var(--dam-ink);letter-spacing:.04em}
+.prow{display:flex;align-items:baseline;gap:16px;padding:13px 0;border-top:1px solid var(--line);font-size:.98rem}
+.pcat h3+.prow{border-top:0}
+.prow span:first-child{flex:1;min-width:0}
+.prow b{font:600 .98rem var(--f-b);white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+.prow b.free{background:var(--dam);color:var(--ink);padding:3px 10px;border-radius:4px;font-family:var(--f-b);font-weight:700;font-size:.82rem;letter-spacing:.02em}
+.note{font-size:.84rem;color:var(--muted);margin-top:24px;max-width:80ch}
 
-/* results */
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px;scrollbar-width:thin}
-.tab{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 18px;font:500 .92rem var(--f-b);cursor:pointer;transition:all .2s}
+/* calc — зубная формула */
+.calc{display:grid;gap:20px}
+@media(min-width:1020px){.calc{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}}
+.chart{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(16px,3vw,32px)}
+.brush{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.brush button{border:1px solid var(--line-2);background:var(--card);border-radius:var(--r-s);min-height:44px;padding:0 14px;font:600 .88rem var(--f-b);cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s}
+.brush button i{width:12px;height:12px;border-radius:3px;background:var(--c,#ccc)}
+.brush button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+[data-brush=cavity],.tooth[data-s=cavity]{--c:#E0A526!important}
+[data-brush=broken],.tooth[data-s=broken]{--c:#2C5FBF!important}
+[data-brush=missing]{--c:#5A6779!important}
+.jaw{display:flex;align-items:center;gap:12px;font:500 .72rem var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 10px}
+.jaw::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.teeth{display:grid;grid-template-columns:repeat(8,1fr);gap:6px 5px}
+.tooth{min-width:0;height:50px;border:1.5px solid var(--line-2);background:linear-gradient(180deg,#fff 55%,#EEF1F5);border-radius:8px 8px 18px 18px;font:500 .74rem var(--f-m);color:var(--ink-2);cursor:pointer;padding:0;position:relative;transition:transform .2s var(--e-out),background .15s,border-color .15s}
+#teethLow .tooth{border-radius:18px 18px 8px 8px;background:linear-gradient(0deg,#fff 55%,#EEF1F5)}
+@media(hover:hover) and (pointer:fine){.tooth:hover{border-color:var(--ink)}}
+.tooth[data-s]{background:var(--c);color:#fff;border-color:var(--c)}
+.tooth[data-s=cavity]{color:var(--ink)}
+.tooth[data-s=missing]{background:repeating-linear-gradient(45deg,#fff,#fff 4px,#E2E6EC 4px,#E2E6EC 8px);color:var(--ink);border-style:dashed;border-color:var(--ink-2)}
+@media(min-width:720px){
+  .teeth{grid-template-columns:1.3fr 1.3fr 1.3fr 1.05fr 1.05fr .95fr .85fr .9fr .9fr .85fr .95fr 1.05fr 1.05fr 1.3fr 1.3fr 1.3fr;gap:5px;align-items:end}
+  .teeth .tooth{height:64px}
+  .teeth .tooth:nth-child(8){margin-right:6px}.teeth .tooth:nth-child(9){margin-left:6px}
+  #teethUp .tooth:nth-child(1),#teethUp .tooth:nth-child(16){margin-bottom:18px}
+  #teethUp .tooth:nth-child(2),#teethUp .tooth:nth-child(15){margin-bottom:12px}
+  #teethUp .tooth:nth-child(3),#teethUp .tooth:nth-child(14){margin-bottom:7px}
+  #teethUp .tooth:nth-child(4),#teethUp .tooth:nth-child(13){margin-bottom:3px}
+  #teethLow{align-items:start}
+  #teethLow .tooth:nth-child(1),#teethLow .tooth:nth-child(16){margin-top:18px}
+  #teethLow .tooth:nth-child(2),#teethLow .tooth:nth-child(15){margin-top:12px}
+  #teethLow .tooth:nth-child(3),#teethLow .tooth:nth-child(14){margin-top:7px}
+  #teethLow .tooth:nth-child(4),#teethLow .tooth:nth-child(13){margin-top:3px}
+}
+.chart .note{margin-top:18px}
+.est{background:var(--night);color:#fff;border-radius:var(--r-lg);padding:clamp(22px,3vw,32px);display:grid;gap:14px;position:sticky;top:84px;box-shadow:var(--sh)}
+.est h3{font-weight:600!important;letter-spacing:-.02em}
+.est .l{display:flex;justify-content:space-between;gap:12px;font-size:.92rem;color:#DCE3EC;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:10px}
+.est .l>span:last-child{font-family:var(--f-m);font-size:.86rem;white-space:nowrap}
+.est .l small{display:block;color:var(--on-night);font:500 .72rem var(--f-m);margin-top:2px}
+.est .tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding-top:4px}
+.est .tot b{font:600 clamp(1.8rem,1.4rem + 1.4vw,2.4rem)/1 var(--f-d);letter-spacing:-.03em;color:var(--dam)}
+.est .sub{font-size:.9rem;color:var(--on-night);display:flex;justify-content:space-between;gap:10px}
+.est .empty{color:var(--on-night)}
+.est .empty::before{content:"";display:block;width:100%;height:10px;margin:0 0 16px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 1px,transparent 1px 10px);opacity:.7}
+#resetEst{color:var(--sky)!important}
+
+/* results — тёмная «операционная» сцена: оранжевый коффердам горит на тёмно-синем */
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:24px;scrollbar-width:none;border-bottom:1px solid rgba(255,255,255,.14);margin-inline:calc(-1*var(--gut));padding-inline:var(--gut);scroll-padding-inline:var(--gut)}
+@media(min-width:900px){.tabs{margin-inline:0;padding-inline:0}}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line-2);background:#fff;color:var(--ink);border-radius:var(--r-s);min-height:44px;padding:0 16px;font:500 .92rem var(--f-b);cursor:pointer;transition:all .2s}
 .tab[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.viewer{display:grid;gap:22px}
-@media(min-width:900px){.viewer{grid-template-columns:1.6fr 1fr;align-items:start;gap:40px}}
-.cmp{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:var(--r-lg);background:#000;--p:50%;touch-action:pan-y;user-select:none;box-shadow:var(--shadow)}
+.dark .tabs .tab{background:none;border:0;border-radius:0;color:var(--on-night);padding:0 6px;margin-right:14px;min-height:52px;box-shadow:inset 0 -2px 0 transparent}
+.dark .tabs .tab[aria-selected=true]{color:#fff;box-shadow:inset 0 -3px 0 var(--dam)}
+@media(hover:hover) and (pointer:fine){.dark .tabs .tab:hover{color:#fff}}
+.viewer{display:grid;gap:24px}
+@media(min-width:900px){.viewer{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start;gap:48px}}
+.cmp{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:var(--r-lg);background:#000;--p:50%;touch-action:pan-y;user-select:none}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .cmp .im-a{clip-path:inset(0 0 0 var(--p))}
 .cmp .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
-.cmp .knob{position:absolute;top:50%;left:var(--p);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none}
+.cmp .knob{position:absolute;top:50%;left:var(--p);width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:rgba(14,26,43,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:2px solid #fff;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);pointer-events:none}
+.cmp .knob::before{content:"";position:absolute;inset:-9px;border-radius:50%;background:repeating-conic-gradient(#fff 0 2deg,transparent 2deg 30deg);-webkit-mask:radial-gradient(circle,transparent 36px,#000 37px,#000 39px,transparent 40px);mask:radial-gradient(circle,transparent 36px,#000 37px,#000 39px,transparent 40px)}
+.cmp .knob::after{content:"";position:absolute;top:-12px;left:50%;width:3px;height:8px;margin-left:-1.5px;background:var(--dam)}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.cmp input:focus-visible+.knob{outline:3px solid var(--aqua)}
-.tag{position:absolute;top:14px;padding:5px 12px;border-radius:999px;background:rgba(10,38,46,.78);color:#fff;font:600 .72rem var(--f-b);letter-spacing:.1em;text-transform:uppercase;pointer-events:none}
-.tag.l{left:14px}.tag.r{right:14px}
-.steps-main{aspect-ratio:3/2;border-radius:var(--r-lg);overflow:hidden;background:var(--ink);box-shadow:var(--shadow)}
+.cmp input:focus-visible+.knob{outline:3px solid var(--dam);outline-offset:4px}
+.tag{position:absolute;top:14px;padding:6px 10px;border-radius:4px;background:rgba(14,26,43,.72);color:#fff;font:500 .7rem var(--f-m);letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+.tag.l{left:14px}.tag.r{right:14px;background:var(--dam);color:var(--ink)}
+.steps-main{aspect-ratio:3/2;border-radius:var(--r-lg);overflow:hidden;background:#000}
 .steps-main img{width:100%;height:100%;object-fit:contain}
 .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.thumbs button{border:2px solid transparent;border-radius:12px;padding:0;overflow:hidden;cursor:pointer;background:var(--ink);aspect-ratio:1;opacity:.6;transition:all .2s}
-.thumbs button[aria-pressed=true]{border-color:var(--teal);opacity:1}
+.thumbs button{border:2px solid transparent;border-radius:var(--r);padding:0;overflow:hidden;cursor:pointer;background:#000;aspect-ratio:1;opacity:.55;transition:opacity .2s,border-color .2s}
+.thumbs button[aria-pressed=true]{border-color:var(--dam);opacity:1}
 .thumbs img{width:100%;height:100%;object-fit:cover}
-.case-info{display:grid;gap:12px;align-content:start}
-.case-info h3{font-size:1.6rem}
+.case-info{display:grid;gap:14px;align-content:start}
+.case-info h3{font-size:clamp(1.5rem,1.2rem + 1vw,2rem)}
 .case-info p{color:var(--ink-2)}
+.dark .case-info p{color:#C9D3E0;font-size:1.04rem}
 .pairs{display:flex;gap:8px;flex-wrap:wrap}
-.pairs .tab{padding:7px 14px;font-size:.84rem}
-.note{font-size:.82rem;color:var(--muted);margin-top:8px}
-.step-cap{font-weight:600;color:var(--teal)}
+.pairs .tab{min-height:44px;font-size:.88rem}
+.dark .pairs .tab{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.dark .pairs .tab[aria-selected=true]{background:#fff;color:var(--ink);border-color:#fff}
+.step-cap{font:500 .86rem var(--f-m);color:var(--dam)}
 
-/* certificates */
-.certs{display:grid;gap:16px;grid-template-columns:1fr 1fr}
-@media(min-width:900px){.certs{grid-template-columns:repeat(4,1fr)}}
-.cert{position:relative;aspect-ratio:3/4;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(160deg,#fff,#EEF6F7);padding:22px 18px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;font:inherit;color:inherit;cursor:default;overflow:hidden}
-.cert::before{content:"";position:absolute;inset:10px;border:1.5px solid var(--line);border-radius:12px;pointer-events:none}
-.cert svg{width:34px;height:34px;color:var(--teal)}
-.cert b{font:500 1.35rem var(--f-d);display:block}
-.cert small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
-.cert em{font-style:normal;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:600}
-.cert.has{cursor:zoom-in;padding:0}
+/* certificates — реестр документов, а не пустые «карточки-заглушки» */
+.certs{display:grid;gap:0;border-top:1.5px solid var(--ink)}
+@media(min-width:900px){.certs{grid-template-columns:repeat(4,1fr);border-top:0;gap:20px}}
+.cert{position:relative;display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:default}
+.cert svg{width:32px;height:32px;color:var(--scrub)}
+.cert b{font:600 1.15rem/1.2 var(--f-d);letter-spacing:-.01em;display:block}
+.cert small{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}
+.cert em{font:500 .66rem var(--f-m);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line-2);padding:4px 8px;border-radius:4px;white-space:nowrap}
+@media(min-width:900px){
+  .cert{grid-template-columns:1fr;align-content:space-between;gap:22px;min-height:220px;padding:22px;border:1px solid var(--line);border-top:1.5px solid var(--ink);border-radius:0 0 var(--r) var(--r);background:var(--card)}
+  .cert em{justify-self:start}
+}
+.cert.has{cursor:zoom-in;padding:0;display:block;aspect-ratio:3/4;overflow:hidden;border-radius:var(--r)}
 .cert.has img{width:100%;height:100%;object-fit:cover}
-.cert.has::before{display:none}
 
-/* offers */
-.offers{display:grid;gap:16px}
-@media(min-width:800px){.offers{grid-template-columns:repeat(3,1fr)}}
-.offer{position:relative;background:var(--card);border:1px solid #E4D3A8;border-radius:var(--r);padding:28px;display:grid;gap:10px;align-content:start}
-.badge{font:400 2.4rem var(--f-d);color:var(--gold);line-height:1}
-.offer h3{font:600 1.1rem var(--f-b);letter-spacing:0}
-.offer p{color:var(--ink-2);font-size:.94rem}
-.code{justify-self:start;display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:8px 8px 8px 14px;border-radius:999px;background:var(--gold-bg);color:#6F5316;font:600 .86rem ui-monospace,Menlo,monospace;border:1px dashed #D3B773;cursor:pointer}
-.code span{font:600 .76rem var(--f-b);background:var(--ink);color:#fff;padding:5px 12px;border-radius:999px}
-.loy{margin-top:40px;background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:clamp(24px,4vw,44px);display:grid;gap:28px}
-@media(min-width:900px){.loy{grid-template-columns:.9fr 1.1fr;align-items:center}}
-.loy h3{font-size:1.9rem}
-.loy p{color:#B5D2D6;margin-top:8px}
-.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.ladder div{border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 12px;text-align:center}
-.ladder b{display:block;font:400 1.9rem var(--f-d);color:var(--aqua)}
-.ladder small{display:block;color:#A9C6CA;font-size:.76rem}
-.ladder span{display:block;font-size:.84rem;font-weight:600;margin-top:4px}
+/* perks */
+.perks{display:grid;gap:0;border-top:1.5px solid var(--ink)}
+@media(min-width:700px){.perks{grid-template-columns:repeat(2,1fr);column-gap:48px}}
+@media(min-width:1000px){.perks{grid-template-columns:repeat(3,1fr)}}
+.perk{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:24px 0;border-bottom:1px solid var(--line);align-content:start}
+.perk i{grid-row:span 2;font:500 .8rem/1.9 var(--f-m);color:var(--dam-ink);font-style:normal}
+.perk b{font:600 1.18rem/1.3 var(--f-d);letter-spacing:-.015em;color:var(--ink)}
+.perk p{color:var(--ink-2);font-size:.95rem}
+.perk:first-child b{color:var(--scrub)}
 
 /* booking */
 .book-grid{display:grid;gap:28px}
-@media(min-width:960px){.book-grid{grid-template-columns:1.25fr .75fr;gap:40px}}
-form.panel,.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,3vw,36px);box-shadow:var(--shadow)}
+@media(min-width:960px){.book-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:48px}}
+form.panel,.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,3vw,40px);box-shadow:var(--sh)}
 .fgrid{display:grid;gap:16px;align-items:start}
 @media(min-width:640px){.fgrid{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}}
-label.f,div.f{display:grid;gap:6px;font-size:.84rem;font-weight:600;color:var(--ink-2)}
-.f input,.f select,.f textarea{width:100%;font:400 1rem var(--f-b);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;min-height:48px;transition:border-color .2s,box-shadow .2s}
-.f textarea{min-height:84px;resize:vertical}
-.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(13,124,134,.15)}
+label.f,div.f{display:grid;gap:7px;font-size:.86rem;font-weight:600;color:var(--ink-2)}
+.f input,.f select,.f textarea{width:100%;font:400 1rem var(--f-b);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r-s);padding:12px 14px;min-height:50px;transition:border-color .2s,box-shadow .2s,background .2s}
+.f textarea{min-height:92px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--scrub);background:#fff;box-shadow:0 0 0 4px rgba(44,95,191,.14)}
 .slots{display:flex;flex-wrap:wrap;gap:8px}
 .slots label{cursor:pointer}
 .slots input{position:absolute;opacity:0;pointer-events:none}
-.slots span{display:block;padding:9px 14px;border:1.5px solid var(--line);border-radius:999px;font-size:.9rem;background:var(--paper);transition:all .15s}
+.slots span{display:grid;place-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:var(--r-s);font:500 .9rem var(--f-m);background:var(--paper);transition:all .15s}
 .slots input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
-.slots input:focus-visible+span{outline:3px solid var(--aqua);outline-offset:2px}
+.slots input:focus-visible+span{outline:3px solid var(--scrub);outline-offset:2px}
 .promo-row{display:flex;gap:8px}
 .promo-row input{flex:1;min-width:0;text-transform:uppercase}
-.promo-row .btn{min-height:48px;padding:0 18px}
 .msg{font-size:.86rem;min-height:1.3em}
-.msg.ok{color:var(--teal-d)}.msg.bad{color:var(--err)}
+.msg.ok{color:var(--scrub-d)}.msg.bad{color:var(--err)}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--ink-2)}
-.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--teal);flex:none}
-.side{align-self:start;background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:clamp(24px,3vw,36px);display:grid;gap:22px;align-content:start}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--scrub);flex:none}
+.side{align-self:start;background:var(--night);color:#fff;border-radius:var(--r-lg);padding:clamp(24px,3vw,36px);display:grid;gap:22px;align-content:start;position:sticky;top:84px}
 .side h3{font-size:1.5rem}
-.side ol{margin:0;padding:0;list-style:none;display:grid;gap:16px;counter-reset:s}
-.side li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;color:#CFE4E7}
-.side li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--aqua);color:var(--aqua);font:500 1rem var(--f-d)}
+.side ol{margin:0;padding:0;list-style:none;display:grid;gap:0;counter-reset:s}
+.side li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;color:#DCE3EC;padding:14px 0;border-top:1px solid rgba(255,255,255,.12)}
+.side li::before{content:counter(s,decimal-leading-zero);font:500 .8rem/1.9 var(--f-m);color:var(--dam)}
+.side .btn{width:100%;white-space:normal;text-align:center;padding-block:10px}
 .ok-box{display:grid;gap:14px;text-align:left}
 .ok-box h3{font-size:1.7rem}
 .ok-box .cta-row .btn{flex:1 1 200px}
+.gate-t{font:600 1.6rem/1.15 var(--f-d);letter-spacing:-.02em;margin-bottom:8px}
+.gate-gift{display:inline-flex;align-items:center;gap:10px;background:var(--dam-bg);color:#7A2E05;border-left:3px solid var(--dam);padding:10px 14px;border-radius:0 var(--r-s) var(--r-s) 0;font-weight:600;font-size:.9rem;margin:14px 0 20px}
+.linkbtn{background:none;border:0;color:var(--scrub-d);font:600 .92rem var(--f-b);cursor:pointer;min-height:44px;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+.estchip{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--tint);border-radius:var(--r-s);padding:10px 14px;font-size:.9rem;font-weight:600}
+.estchip button{border:0;background:none;color:var(--err);cursor:pointer;font:600 .84rem var(--f-b);min-height:40px}
+.slots input:disabled+span{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.when{font:600 1.4rem var(--f-d);letter-spacing:-.02em;padding:14px 18px;background:var(--tint);border-radius:var(--r-s)}
 
 /* faq */
-.faq{display:grid;gap:10px;max-width:820px}
-details{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:0 22px;transition:border-color .2s}
-details[open]{border-color:var(--teal)}
-summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:600;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq{display:grid;max-width:880px;border-top:1.5px solid var(--ink)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 0;font:600 1.12rem/1.35 var(--f-d);letter-spacing:-.01em;display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:44px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:300 1.6rem var(--f-d);color:var(--teal);transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 0 20px;color:var(--ink-2)}
+summary::after{content:"";flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);background:linear-gradient(var(--ink),var(--ink)) center/12px 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px 12px no-repeat;transition:transform .3s var(--e-out),background-color .2s}
+details[open] summary::after{transform:rotate(45deg);background-color:var(--dam);border-color:var(--dam)}
+details p{padding:0 48px 24px 0;color:var(--ink-2)}
+
+@media(min-width:1000px){#faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}#faq .sec-head{position:sticky;top:100px}}
 
 /* contacts */
-.cgrid{display:grid;gap:16px}
+.cgrid{display:grid;gap:0;border-top:1.5px solid var(--ink)}
 @media(min-width:800px){.cgrid{grid-template-columns:repeat(3,1fr)}}
-.cbox{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;display:grid;gap:8px;align-content:start}
-.cbox small{color:var(--muted);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
-.cbox b{font:500 1.35rem var(--f-d)}
-.cbox a.btn{margin-top:8px;justify-self:start}
-.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.cbox{padding:24px 0;display:grid;gap:8px;align-content:start;border-bottom:1px solid var(--line)}
+@media(min-width:800px){.cbox{padding:28px 28px 28px 0;border-bottom:0}.cbox+.cbox{border-left:1px solid var(--line);padding-left:28px}}
+.cbox small{color:var(--muted);font:500 .72rem var(--f-m);letter-spacing:.08em;text-transform:uppercase}
+.cbox b{font:600 1.35rem/1.25 var(--f-d);letter-spacing:-.02em}
+.cbox a.btn{margin-top:10px;justify-self:start}
+.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 
-footer{background:var(--ink);color:#9CBDC2;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:40px max(16px,env(safe-area-inset-left,0px)) calc(96px + env(safe-area-inset-bottom,0px));font-size:.86rem}
-@media(min-width:900px){footer{margin-inline:0;padding-inline:32px;padding-bottom:40px}}
-footer .wrap{display:grid;gap:12px;padding-inline:0}
+footer{background:var(--night);color:var(--on-night);padding:48px 0 calc(104px + env(safe-area-inset-bottom,0px));font-size:.86rem}
+@media(min-width:900px){footer{padding-bottom:48px}}
+footer .wrap{display:grid;gap:12px}
 footer .disc{max-width:720px}
+.f-brand{color:#fff;font:600 1.15rem var(--f-d);letter-spacing:-.01em}
 
 /* mobile bar */
-.mbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1.4fr;gap:10px;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(10,38,46,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.mbar .btn{min-height:46px}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1.5fr;gap:8px;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(242,244,247,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.mbar .btn{min-height:50px;padding:0 12px}
 @media(min-width:900px){.mbar{display:none}}
 
 /* cabinet modal */
-.ov{position:fixed;inset:0;z-index:80;background:rgba(5,20,25,.66);display:none;align-items:flex-end;justify-content:center;padding:0}
+.ov{position:fixed;inset:0;z-index:80;background:rgba(14,26,43,.6);display:none;align-items:flex-end;justify-content:center;padding:0}
 .ov.open{display:flex}
 @media(min-width:700px){.ov{align-items:center;padding:24px}}
-.dlg{background:var(--paper);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:var(--r-lg) var(--r-lg) 0 0;padding:clamp(22px,4vw,36px) clamp(20px,4vw,36px) calc(28px + env(safe-area-inset-bottom,0px));position:relative}
+.dlg{background:var(--paper);width:100%;max-width:640px;max-height:92dvh;overflow:auto;border-radius:var(--r-lg) var(--r-lg) 0 0;padding:clamp(22px,4vw,36px) clamp(20px,4vw,36px) calc(28px + env(safe-area-inset-bottom,0px));position:relative;animation:up .4s var(--e-out)}
 @media(min-width:700px){.dlg{border-radius:var(--r-lg)}}
-.dlg h2{font-size:1.9rem;margin-bottom:6px}
-.dlg .x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--mist);cursor:pointer;font-size:1.2rem;color:var(--ink)}
-.dtabs{display:flex;gap:6px;margin:18px 0}
-.dtabs .tab{padding:8px 16px}
-.bk{display:grid;gap:4px;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px}
+.dlg h2{font-size:1.9rem;margin-bottom:6px;padding-right:48px}
+.dlg .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:#fff;cursor:pointer;font-size:1.1rem;color:var(--ink)}
+.dtabs{display:flex;gap:6px;margin:18px 0;overflow-x:auto;scrollbar-width:none}
+.dtabs .tab{padding:0 14px}
+.bk{display:grid;gap:4px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:#fff;margin-bottom:10px}
 .bk-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600}
-.pill{font-size:.74rem;padding:4px 10px;border-radius:999px;background:var(--gold-bg);color:#6F5316;font-weight:600}
-.pill.c{background:#EEE;color:#666}
+.pill{font:500 .72rem var(--f-m);padding:4px 10px;border-radius:4px;background:var(--dam-bg);color:#7A2E05}
+.pill.c{background:#E8EBEF;color:var(--muted)}
 .bk small{color:var(--muted)}
-.bk button{justify-self:start;border:0;background:none;color:var(--err);font:600 .84rem var(--f-b);cursor:pointer;padding:6px 0}
-.bar-p{height:10px;border-radius:999px;background:var(--mist);overflow:hidden;margin:10px 0 6px}
-.bar-p i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--aqua));border-radius:999px;transition:width .4s}
+.bk button{justify-self:start;border:0;background:none;color:var(--err);font:600 .86rem var(--f-b);cursor:pointer;min-height:40px;padding:6px 0}
+.bar-p{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+.bar-p i{display:block;height:100%;background:var(--scrub);border-radius:999px;transition:width .4s}
 .refbox{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
-.refbox code{font:600 1.2rem ui-monospace,Menlo,monospace;background:var(--gold-bg);color:#6F5316;padding:10px 16px;border-radius:12px;border:1px dashed #D3B773}
-.demo{font-size:.78rem;color:var(--muted);margin-top:18px}
-.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:all .3s;z-index:90}
+.refbox code{font:600 1.2rem var(--f-m);background:var(--dam-bg);color:#7A2E05;padding:10px 16px;border-radius:var(--r-s);border-left:3px solid var(--dam)}
+.demo{font-size:.8rem;color:var(--muted);margin-top:18px}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:var(--r-s);font-size:.9rem;opacity:0;pointer-events:none;transition:all .3s var(--e-out);z-index:90;max-width:calc(100vw - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(min-width:900px){.toast{bottom:32px}}
-.lb{position:fixed;inset:0;z-index:95;background:rgba(5,20,25,.9);display:none;place-items:center;padding:20px}
+.lb{position:fixed;inset:0;z-index:95;background:rgba(14,26,43,.92);display:none;place-items:center;padding:20px}
 .lb.open{display:grid}
-.lb img{max-height:90vh;border-radius:12px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.btn:hover,.card:hover{transform:none}}
-:root{--g:max(16px,env(safe-area-inset-left,0px))}
-.alt{margin-inline:calc(-1*var(--g));padding-inline:var(--g)}
-@media(min-width:900px){.alt{margin-inline:0;padding-inline:0}}
+.lb img{max-height:90dvh;border-radius:var(--r)}
+.nextc{background:var(--night);color:#fff;border-radius:var(--r);padding:20px;margin-bottom:14px}
+.nextc small{color:var(--on-night);font:500 .7rem var(--f-m);letter-spacing:.08em;text-transform:uppercase}
+.nextc b{display:block;font:600 1.5rem var(--f-d);letter-spacing:-.02em;margin:4px 0}
+.nextc span{color:var(--dam);font-weight:600}
+.bal{font:600 2.6rem var(--f-d);letter-spacing:-.03em;color:var(--scrub)}
 
-.cur{display:inline-flex;gap:2px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:22px}
-.cur button{border:0;background:none;font:600 .8rem var(--f-b);padding:7px 14px;border-radius:999px;cursor:pointer;color:var(--ink-2)}
-.cur button[aria-pressed=true]{background:var(--ink);color:#fff}
-.pgrid{display:grid;gap:16px}
-@media(min-width:900px){.pgrid{grid-template-columns:1fr 1fr}}
-.pcat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
-.pcat h3{font:500 1.3rem var(--f-d);margin-bottom:8px;color:var(--teal-d)}
-.prow{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:.95rem}
-.prow span:first-child{flex:1;min-width:0}
-.prow b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.prow b.free{color:var(--teal)}
-.calc{display:grid;gap:24px}
-@media(min-width:980px){.calc{grid-template-columns:1.4fr 1fr;align-items:start}}
-.chart{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(16px,3vw,28px)}
-.brush{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.brush button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;font:600 .84rem var(--f-b);cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
-.brush button i{width:10px;height:10px;border-radius:50%;background:var(--c,#ccc)}
-.brush button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.jaw{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:14px 0 8px}
-.teeth{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
-@media(min-width:700px){.teeth{grid-template-columns:repeat(16,1fr);gap:4px}}
-.tooth{aspect-ratio:3/4;border:1.5px solid var(--line);background:linear-gradient(#fff,#EEF6F7);border-radius:10px 10px 14px 14px;font:600 .72rem var(--f-b);color:var(--ink-2);cursor:pointer;padding:0;position:relative;transition:transform .15s,background .15s}
-.tooth:hover{transform:translateY(-2px)}
-.tooth[data-s]{background:var(--c);color:#fff;border-color:var(--c)}
-.tooth[data-s=missing]{background:repeating-linear-gradient(45deg,#fff,#fff 4px,#E4ECEE 4px,#E4ECEE 8px);color:var(--ink);border-style:dashed;border-color:var(--ink-2)}
-.est{background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:clamp(22px,3vw,32px);display:grid;gap:14px;position:sticky;top:90px}
-.est .l{display:flex;justify-content:space-between;gap:12px;font-size:.92rem;color:#CFE4E7;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:8px}
-.est .l small{display:block;color:#8FB5BB;font-size:.76rem}
-.est .tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.est .tot b{font:400 2rem var(--f-d);color:var(--aqua)}
-.est .sub{font-size:.9rem;color:#B5D2D6;display:flex;justify-content:space-between}
-.est .empty{color:#B5D2D6}
-.perks{display:grid;gap:16px}
-@media(min-width:700px){.perks{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1000px){.perks{grid-template-columns:repeat(3,1fr)}}
-.perk{background:#fff;border:1px solid #E4D3A8;border-radius:var(--r);padding:24px;display:grid;gap:6px;align-content:start}
-.perk b{font:500 1.25rem var(--f-d);color:var(--ink)}
-.perk p{color:var(--ink-2);font-size:.92rem}
-.perk i{font:400 1rem var(--f-d);color:var(--gold);font-style:normal}
-.gate-t{font:500 1.6rem var(--f-d);margin-bottom:6px}
-.gate-gift{display:inline-block;background:var(--gold-bg);color:#6F5316;border:1px dashed #D3B773;padding:8px 14px;border-radius:999px;font-weight:600;font-size:.86rem;margin:12px 0 18px}
-.linkbtn{background:none;border:0;color:var(--teal-d);font:600 .9rem var(--f-b);cursor:pointer;padding:8px 0;text-decoration:underline}
-.estchip{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--mist);border-radius:12px;padding:10px 14px;font-size:.9rem;font-weight:600}
-.estchip button{border:0;background:none;color:var(--err);cursor:pointer;font:600 .84rem var(--f-b)}
-.slots input:disabled+span{opacity:.35;text-decoration:line-through;cursor:not-allowed}
-.when{font:400 1.5rem var(--f-d);padding:14px 18px;background:var(--mist);border-radius:14px}
-.nextc{background:var(--ink);color:#fff;border-radius:var(--r);padding:20px;margin-bottom:14px}
-.nextc small{color:#9CC3C8;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;font-weight:600}
-.nextc b{display:block;font:400 1.6rem var(--f-d);margin:4px 0}
-.nextc span{color:var(--aqua);font-weight:600}
-.bal{font:400 2.6rem var(--f-d);color:var(--teal-d)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 
 </style>
 </head>
@@ -349,7 +422,7 @@ footer .disc{max-width:720px}
 <header class="hd">
   <div class="hd-in">
     <a class="logo" href="#top" aria-label="Abduzhalilov Dental">
-      <svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="12" fill="#3DD9C6"/><path d="M12 14c0-3 2.6-4.6 5-4.2 1.2.2 2 .7 3 .7s1.8-.5 3-.7c2.4-.4 5 1.2 5 4.2 0 2.2-.8 3.6-1.4 5.6-.6 2-.8 4.6-1.6 7.2-.5 1.6-1.4 3.2-2.5 3.2-1.4 0-1.5-3.4-2.5-5.2-.4-.8-1-1.2-1-1.2s-.6.4-1 1.2c-1 1.8-1.1 5.2-2.5 5.2-1.1 0-2-1.6-2.5-3.2-.8-2.6-1-5.2-1.6-7.2-.6-2-1.4-3.4-1.4-5.6Z" stroke="#0A262E" stroke-width="2" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#0E1A2B"/><circle cx="20" cy="20" r="15" stroke="#fff" stroke-opacity=".28" stroke-dasharray="1 3.2"/><path d="M13.6 15.6c0-2.6 2.2-3.9 4.2-3.6 1 .2 1.4.6 2.2.6s1.2-.4 2.2-.6c2-.3 4.2 1 4.2 3.6 0 1.9-.7 3-1.2 4.7-.5 1.7-.7 3.9-1.3 6.1-.4 1.4-1.2 2.7-2.1 2.7-1.2 0-1.3-2.9-2.1-4.4-.3-.7-.8-1-.8-1s-.5.3-.8 1c-.8 1.5-.9 4.4-2.1 4.4-.9 0-1.7-1.3-2.1-2.7-.6-2.2-.8-4.4-1.3-6.1-.5-1.7-1.2-2.8-1.2-4.7Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M20 1.5v4" stroke="#F26419" stroke-width="2.4" stroke-linecap="round"/></svg>
       <span><b data-i18n="brand.doc">Dr. Abduzhalilov</b><small data-i18n="brand.place">Uch-Korgon · Kyrgyzstan</small></span>
     </a>
     <nav class="nav" aria-label="Main">
@@ -358,7 +431,7 @@ footer .disc{max-width:720px}
     <div class="langs" role="group" aria-label="Language">
       <button type="button" data-lang="ky">KY</button><button type="button" data-lang="uz">UZ</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button>
     </div>
-    <button type="button" class="btn btn-line hd-cab" id="openCab" style="color:#fff;background:transparent;border-color:rgba(255,255,255,.3)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg><span id="cabLabel" data-i18n="nav.cabinet">My account</span></button>
+    <button type="button" class="btn btn-line hd-cab" id="openCab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg><span id="cabLabel" data-i18n="nav.cabinet">My account</span></button>
     <a class="btn btn-primary hd-cta" href="#book" data-i18n="nav.book">Book a visit</a>
     <button type="button" class="burger" id="burger" data-aria="nav.menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
   </div>
@@ -374,24 +447,26 @@ footer .disc{max-width:720px}
       <p class="eyebrow" data-i18n="hero.eyebrow">Dentistry · Uch-Korgon, Kyrgyzstan</p>
       <h1 data-i18n="hero.h1">Modern dentistry in Uch-Korgon</h1>
       <p class="lead" data-i18n="hero.sub">Treatment, implants and prosthetics: work under magnification, sterile instruments and a clear plan before anything starts.</p>
-      <div class="cta-row"><a class="btn btn-primary" href="#book" data-i18n="hero.cta1">Book an appointment</a><a class="btn btn-ghost" href="#calc" data-i18n="calc.title">Build your estimate</a></div>
-      
+      <div class="cta-row"><a class="btn btn-primary btn-xl" href="#book"><span data-i18n="hero.cta1">Book an appointment</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a><a class="btn btn-ghost" href="#calc" data-i18n="calc.title">Build your estimate</a></div>
+      <p class="free"><i aria-hidden="true"></i><span data-i18n="hero.free">First consultation is free</span></p>
     </div>
-    <figure class="hero-photo">
+    <figure class="hero-photo" id="loupe">
       <div class="arch"><img src="img/doctor.jpg" width="738" height="1280" alt="Доктор Абдужалилов в операционной одежде и лупах" fetchpriority="high"></div>
-      <div class="glass g1"><i></i><span data-i18n="hero.chip1">Work under loupes</span></div>
-      <div class="glass g2"><i></i><span data-i18n="hero.free">First consultation is free</span></div>
+      <div class="lens" aria-hidden="true"><img src="img/doctor.jpg" alt="" width="738" height="1280"></div>
+      <div class="ring" aria-hidden="true"></div>
+      <span class="vf" aria-hidden="true"></span>
+      <figcaption class="cap"><span class="cap-l" data-i18n="hero.chip1">Work under loupes</span><span class="cap-r" data-i18n="brand.place">Uch-Korgon · Kyrgyzstan</span></figcaption>
     </figure>
   </div>
 </section>
-<div class="stats"><ul>
+<div class="stats"><div class="ruler" aria-hidden="true"></div><ul>
   <li><b>2022</b><span data-i18n="stat.1">residency completed at KSMA</span></li>
   <li><b>3</b><span data-i18n="stat.2">countries of further training: Russia, Turkey, Uzbekistan</span></li>
   <li><b>4</b><span data-i18n="stat.3">languages: Kyrgyz, Uzbek, Russian, English</span></li>
   <li><b>2020</b><span data-i18n="stat.4">KRSU degree</span></li>
 </ul></div>
 
-<section class="sec" id="about"><div class="wrap about-grid">
+<section class="sec alt" id="about"><div class="wrap about-grid">
   <div class="about-copy">
     <p class="eyebrow" data-i18n="brand.role">Dentist</p>
     <h2 data-i18n="about.title">About the doctor</h2>
@@ -405,14 +480,14 @@ footer .disc{max-width:720px}
   </ul>
 </div></section>
 
-<section class="sec alt" id="prices"><div class="wrap">
+<section class="sec" id="prices"><div class="wrap">
   <div class="sec-head"><p class="eyebrow" data-i18n="nav.services">Services</p><h2 data-i18n="price.title">Services &amp; prices</h2></div>
   <div class="cur" role="group" aria-label="Currency"><button type="button" data-cur="KGS" aria-pressed="true">KGS</button><button type="button" data-cur="UZS" aria-pressed="false">UZS</button><button type="button" data-cur="USD" aria-pressed="false">USD</button></div>
   <div class="pgrid" id="priceGrid"></div>
   <p class="note"><span data-i18n="price.note">Prices are approximate for Batken region. The doctor gives the final sum in writing after the exam.</span> <span data-i18n="price.rate">Exchange rates are approximate.</span></p>
 </div></section>
 
-<section class="sec" id="calc"><div class="wrap">
+<section class="sec alt" id="calc"><div class="wrap">
   <div class="sec-head"><p class="eyebrow" data-i18n="nav.services">Services</p><h2 data-i18n="calc.title">Build your estimate</h2><p data-i18n="calc.sub">Mark teeth on the chart to get a rough estimate and attach it to your booking.</p></div>
   <div class="calc">
     <div class="chart">
@@ -425,7 +500,7 @@ footer .disc{max-width:720px}
   </div>
 </div></section>
 
-<section class="sec alt" id="results"><div class="wrap">
+<section class="sec dark" id="results"><div class="wrap">
   <div class="sec-head"><p class="eyebrow" data-i18n="nav.results">Results</p><h2 data-i18n="res.title">Results</h2></div>
   <div class="tabs" id="caseTabs" role="tablist"></div>
   <div class="viewer" id="viewer"></div>
@@ -488,7 +563,7 @@ footer .disc{max-width:720px}
 </main>
 
 <footer><div class="wrap">
-  <b style="color:#fff;font:500 1.1rem var(--f-d)"><span data-i18n="brand.doc">Dr. Abduzhalilov</span> · <span data-i18n="brand.place">Uch-Korgon · Kyrgyzstan</span></b>
+  <b class="f-brand"><span data-i18n="brand.doc">Dr. Abduzhalilov</span> · <span data-i18n="brand.place">Uch-Korgon · Kyrgyzstan</span></b>
   <p class="disc" data-i18n="foot.disc">Contraindications exist. Consult a specialist. Information on this site does not replace an in-person visit.</p>
   <p>© 2026 · <span data-i18n="foot.rights">All rights reserved</span></p>
 </div></footer>
@@ -519,6 +594,13 @@ footer .disc{max-width:720px}
 </div>
 <div class="lb" id="lb"><img alt="" id="lbImg"></div>
 <div class="toast" id="toast" role="status"></div>
+<script>
+/* Loupe: the lens follows a fine pointer over the portrait and returns to the doctor's loupes on leave. */
+(function(){var f=document.getElementById('loupe');if(!f||!window.matchMedia)return;
+if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+var raf=0;f.addEventListener('pointermove',function(e){var r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){f.classList.add('live');f.style.setProperty('--lx',Math.max(8,Math.min(92,x))+'%');f.style.setProperty('--ly',Math.max(6,Math.min(94,y))+'%');});});
+f.addEventListener('pointerleave',function(){cancelAnimationFrame(raf);f.classList.remove('live');f.style.removeProperty('--lx');f.style.removeProperty('--ly');});})();
+</script>
 
 <script>window.LANG0="en";</script>
 <script>window.I18N={"meta.title": {"ru": "Стоматолог Абдужалилов — стоматология в Уч-Коргоне | Имплантация, лечение, протезирование", "ky": "Стоматолог Абдужалилов — Үч-Коргондогу стоматология | Имплантация, дарылоо, протездөө", "uz": "Stomatolog Abdujalilov — Uch-Qo‘rg‘on stomatologiyasi | Implantatsiya, davolash, protezlash", "en": "Dentist Abduzhalilov — dental clinic in Uch-Korgon | Implants, treatment, prosthetics"}, "meta.desc": {"ru": "Стоматологическая клиника доктора Абдужалилова в селе Уч-Коргон (Кыргызстан): лечение кариеса, имплантация, несъёмное протезирование, хирургия. Запись онлайн, приём на кыргызском, узбекском, русском и английском.", "ky": "Доктор Абдужалиловдун Үч-Коргон айылындагы (Кыргызстан) стоматология клиникасы: кариести дарылоо, имплантация, туруктуу протездөө, хирургия. Онлайн жазылуу.", "uz": "Doktor Abdujalilovning Uch-Qo‘rg‘on qishlog‘idagi (Qirg‘iziston) stomatologiya klinikasi: kariesni davolash, implantatsiya, qo‘zg‘almas protezlash, jarrohlik. Onlayn yozilish.", "en": "Dr. Abduzhalilov’s dental clinic in Uch-Korgon, Kyrgyzstan: cavity treatment, dental implants, fixed prosthetics, oral surgery. Book online, service in Kyrgyz, Uzbek, Russian and English."}, "brand.doc": {"ru": "Доктор Абдужалилов", "ky": "Доктор Абдужалилов", "uz": "Doktor Abdujalilov", "en": "Dr. Abduzhalilov"}, "brand.role": {"ru": "Врач-стоматолог", "ky": "Тиш догдуру", "uz": "Stomatolog shifokor", "en": "Dentist"}, "brand.place": {"ru": "Уч-Коргон · Кыргызстан", "ky": "Үч-Коргон · Кыргызстан", "uz": "Uch-Qo‘rg‘on · Qirg‘iziston", "en": "Uch-Korgon · Kyrgyzstan"}, "nav.about": {"ru": "О враче", "ky": "Врач жөнүндө", "uz": "Shifokor haqida", "en": "About"}, "nav.services": {"ru": "Услуги", "ky": "Кызматтар", "uz": "Xizmatlar", "en": "Services"}, "nav.results": {"ru": "Результаты", "ky": "Жыйынтыктар", "uz": "Natijalar", "en": "Results"}, "nav.edu": {"ru": "Сертификаты", "ky": "Сертификаттар", "uz": "Sertifikatlar", "en": "Certificates"}, "nav.offers": {"ru": "Скидки", "ky": "Арзандатуулар", "uz": "Chegirmalar", "en": "Offers"}, "nav.faq": {"ru": "Вопросы", "ky": "Суроолор", "uz": "Savollar", "en": "FAQ"}, "nav.contacts": {"ru": "Контакты", "ky": "Байланыш", "uz": "Aloqa", "en": "Contacts"}, "nav.cabinet": {"ru": "Личный кабинет", "ky": "Жеке кабинет", "uz": "Shaxsiy kabinet", "en": "My account"}, "nav.book": {"ru": "Записаться", "ky": "Жазылуу", "uz": "Yozilish", "en": "Book a visit"}, "nav.menu": {"ru": "Меню", "ky": "Меню", "uz": "Menyu", "en": "Menu"}, "hero.eyebrow": {"ru": "Стоматология · Уч-Коргон, Кыргызстан", "ky": "Стоматология · Үч-Коргон, Кыргызстан", "uz": "Stomatologiya · Uch-Qo‘rg‘on, Qirg‘iziston", "en": "Dentistry · Uch-Korgon, Kyrgyzstan"}, "hero.h1": {"ru": "Современная стоматология в Уч-Коргоне", "ky": "Үч-Коргондогу заманбап стоматология", "uz": "Uch-Qo‘rg‘ondagi zamonaviy stomatologiya", "en": "Modern dentistry in Uch-Korgon"}, "hero.sub": {"ru": "Лечение, имплантация и протезирование: работа с увеличением, стерильные инструменты и понятный план ещё до начала лечения.", "ky": "Дарылоо, имплантация жана протездөө: чоңойтуп иштөө, стерилдүү шаймандар жана дарылоо башталганга чейин түшүнүктүү план.", "uz": "Davolash, implantatsiya va protezlash: kattalashtirib ishlash, steril asboblar va davolash boshlanishidan oldin tushunarli reja.", "en": "Treatment, implants and prosthetics: work under magnification, sterile instruments and a clear plan before anything starts."}, "hero.cta1": {"ru": "Записаться на приём", "ky": "Кабыл алууга жазылуу", "uz": "Qabulga yozilish", "en": "Book an appointment"}, "hero.cta2": {"ru": "Смотреть работы", "ky": "Иштерди көрүү", "uz": "Ishlarni ko‘rish", "en": "See the results"}, "hero.chip1": {"ru": "Работа с лупами", "ky": "Лупа менен иштөө", "uz": "Lupa bilan ishlash", "en": "Work under loupes"}, "hero.chip2": {"ru": "Имплантация и протезы", "ky": "Имплантация жана протез", "uz": "Implant va protez", "en": "Implants & prosthetics"}, "hero.chip3": {"ru": "KY · UZ · RU · EN", "ky": "KY · UZ · RU · EN", "uz": "KY · UZ · RU · EN", "en": "KY · UZ · RU · EN"}, "hero.free": {"ru": "Первая консультация — бесплатно", "ky": "Биринчи консультация — акысыз", "uz": "Birinchi maslahat — bepul", "en": "First consultation is free"}, "stat.1": {"ru": "завершена ординатура в КГМА", "ky": "КММАда ординатура аяктады", "uz": "QDTAda ordinatura tugatilgan", "en": "residency completed at KSMA"}, "stat.2": {"ru": "страны повышения квалификации: Россия, Турция, Узбекистан", "ky": "өлкөдө квалификация жогорулатуу: Россия, Түркия, Өзбекстан", "uz": "mamlakatda malaka oshirish: Rossiya, Turkiya, O‘zbekiston", "en": "countries of further training: Russia, Turkey, Uzbekistan"}, "stat.3": {"ru": "языка: кыргызский, узбекский, русский, английский", "ky": "тил: кыргызча, өзбекче, орусча, англисче", "uz": "til: qirg‘izcha, o‘zbekcha, ruscha, inglizcha", "en": "languages: Kyrgyz, Uzbek, Russian, English"}, "stat.4": {"ru": "диплом КРСУ", "ky": "КРСУ диплому", "uz": "KRSU diplomi", "en": "KRSU degree"}, "about.title": {"ru": "О враче", "ky": "Врач жөнүндө", "uz": "Shifokor haqida", "en": "About the doctor"}, "about.p1": {"ru": "Доктор Абдужалилов окончил Кыргызско-Российский Славянский университет (2015–2020) и прошёл ординатуру в Кыргызской государственной медицинской академии (2020–2022).", "ky": "Доктор Абдужалилов Кыргыз-Орус Славян университетин (2015–2020) бүтүрүп, Кыргыз мамлекеттик медициналык академиясында ординатурадан өткөн (2020–2022).", "uz": "Doktor Abdujalilov Qirg‘iz-Rus Slavyan universitetini (2015–2020) tamomlagan va Qirg‘iziston davlat tibbiyot akademiyasida ordinaturadan o‘tgan (2020–2022).", "en": "Dr. Abduzhalilov graduated from the Kyrgyz-Russian Slavic University (2015–2020) and completed residency at the Kyrgyz State Medical Academy (2020–2022)."}, "about.p2": {"ru": "Регулярно повышает квалификацию за рубежом — в Москве, Турции и Ташкенте — и принимает пациентов в селе Уч-Коргон.", "ky": "Чет өлкөдө — Москвада, Түркияда жана Ташкентте — үзгүлтүксүз квалификациясын жогорулатат жана Үч-Коргон айылында бейтаптарды кабыл алат.", "uz": "Xorijda — Moskva, Turkiya va Toshkentda — muntazam malaka oshiradi va Uch-Qo‘rg‘on qishlog‘ida bemorlarni qabul qiladi.", "en": "He regularly trains abroad — in Moscow, Turkey and Tashkent — and sees patients in the village of Uch-Korgon."}, "about.quote": {"ru": "Сначала диагностика и план, потом лечение. Вы всегда знаете, что и зачем мы делаем.", "ky": "Алгач диагностика жана план, андан кийин дарылоо. Эмне жана эмне үчүн кылганыбызды ар дайым билесиз.", "uz": "Avval tashxis va reja, keyin davolash. Nima va nima uchun qilayotganimizni doim bilasiz.", "en": "Diagnosis and a plan first, treatment second. You always know what we do and why."}, "svc.title": {"ru": "Чем я могу помочь", "ky": "Эмне менен жардам бере алам", "uz": "Qanday yordam bera olaman", "en": "How I can help"}, "svc.intro": {"ru": "Стоимость зависит от объёма работы. Точную сумму и этапы вы получите после осмотра — письменным планом.", "ky": "Баасы иштин көлөмүнө жараша. Так суммасын жана этаптарын кароодон кийин жазуу жүзүндөгү план менен аласыз.", "uz": "Narx ish hajmiga bog‘liq. Aniq summa va bosqichlarni ko‘rikdan so‘ng yozma reja ko‘rinishida olasiz.", "en": "Price depends on the amount of work. After the exam you get an exact figure and stages in a written plan."}, "svc.1.t": {"ru": "Лечение кариеса", "ky": "Кариести дарылоо", "uz": "Kariesni davolash", "en": "Cavity treatment"}, "svc.1.d": {"ru": "Удаляем кариес и восстанавливаем форму зуба под коффердамом — зуб остаётся сухим и чистым.", "ky": "Кариести алып, тиштин формасын коффердам астында калыбына келтиребиз — тиш кургак жана таза болот.", "uz": "Kariesni olib tashlab, tish shaklini koferdam ostida tiklaymiz — tish quruq va toza qoladi.", "en": "We remove decay and rebuild the tooth under rubber dam, keeping the tooth dry and clean."}, "svc.2.t": {"ru": "Имплантация", "ky": "Имплантация", "uz": "Implantatsiya", "en": "Dental implants"}, "svc.2.d": {"ru": "Установка имплантов по плану с учётом объёма кости: один зуб, несколько или вся челюсть.", "ky": "Сөөктүн көлөмүн эске алып, план боюнча имплант орнотуу: бир тиш, бир нече тиш же бүтүн жаак.", "uz": "Suyak hajmini hisobga olib, reja asosida implant o‘rnatish: bitta tish, bir nechta tish yoki butun jag‘.", "en": "Implants placed to a plan that accounts for bone volume: one tooth, several, or a full arch."}, "svc.3.t": {"ru": "Несъёмные протезы на имплантах", "ky": "Имплантка туруктуу протез", "uz": "Implantdagi qo‘zg‘almas protez", "en": "Fixed teeth on implants"}, "svc.3.d": {"ru": "Мосты и коронки, закреплённые на имплантах: зубы, которые не нужно снимать на ночь.", "ky": "Имплантка бекитилген көпүрөлөр жана коронкалар: түнкүсүн алуунун кереги жок тиштер.", "uz": "Implantga mahkamlangan ko‘priklar va koronkalar: kechasi yechish shart bo‘lmagan tishlar.", "en": "Bridges and crowns fixed on implants: teeth you don’t take out at night."}, "svc.4.t": {"ru": "Хирургия", "ky": "Хирургия", "uz": "Jarrohlik", "en": "Oral surgery"}, "svc.4.d": {"ru": "Удаление зубов, в том числе сложное, и подготовка десны и кости к имплантации.", "ky": "Тишти алуу, анын ичинде татаал учурлар, жана милдин жана сөөктүн имплантацияга даярдалышы.", "uz": "Tishni olish, shu jumladan murakkab holatlarda, hamda milk va suyakni implantatsiyaga tayyorlash.", "en": "Tooth removal, including difficult cases, and preparing gum and bone for implants."}, "svc.5.t": {"ru": "Гигиена и профилактика", "ky": "Гигиена жана профилактика", "uz": "Gigiena va profilaktika", "en": "Hygiene & prevention"}, "svc.5.d": {"ru": "Профессиональная чистка и герметизация фиссур, чтобы кариес не возвращался.", "ky": "Кариес кайра келбеши үчүн кесипкөй тазалоо жана фиссураларды жабуу.", "uz": "Karies qaytmasligi uchun professional tozalash va fissuralarni germetizatsiya qilish.", "en": "Professional cleaning and fissure sealing so decay doesn’t return."}, "svc.6.t": {"ru": "Осмотр и план лечения", "ky": "Кароо жана дарылоо планы", "uz": "Ko‘rik va davolash rejasi", "en": "Exam & treatment plan"}, "svc.6.d": {"ru": "Осмотр, при необходимости снимок и понятный план: что делать, в каком порядке и сколько это стоит.", "ky": "Кароо, зарыл болсо сүрөт жана түшүнүктүү план: эмне кылуу, кандай тартипте жана канча турат.", "uz": "Ko‘rik, kerak bo‘lsa rentgen va tushunarli reja: nima qilish, qanday tartibda va qancha turadi.", "en": "Exam, an X-ray if needed and a clear plan: what to do, in what order and what it costs."}, "res.title": {"ru": "Результаты работы", "ky": "Иштин жыйынтыктары", "uz": "Ish natijalari", "en": "Results"}, "res.intro": {"ru": "Клинические случаи доктора. Потяните ползунок, чтобы сравнить «до» и «после».", "ky": "Доктордун клиникалык учурлары. «Чейин» жана «кийин» салыштыруу үчүн жылдыргычты сүйрөңүз.", "uz": "Doktorning klinik holatlari. «Oldin» va «keyin»ni solishtirish uchun surgichni suring.", "en": "Cases from the doctor’s practice. Drag the handle to compare before and after."}, "res.before": {"ru": "До", "ky": "Чейин", "uz": "Oldin", "en": "Before"}, "res.after": {"ru": "После", "ky": "Кийин", "uz": "Keyin", "en": "After"}, "res.up": {"ru": "Верхняя челюсть", "ky": "Үстүнкү жаак", "uz": "Yuqori jag‘", "en": "Upper jaw"}, "res.low": {"ru": "Нижняя челюсть", "ky": "Астыңкы жаак", "uz": "Pastki jag‘", "en": "Lower jaw"}, "res.note": {"ru": "Результат индивидуален и зависит от клинической ситуации. Имеются противопоказания.", "ky": "Жыйынтык жекече жана клиникалык кырдаалга көз каранды. Каршы көрсөтмөлөр бар.", "uz": "Natija individual va klinik holatga bog‘liq. Qarshi ko‘rsatmalar mavjud.", "en": "Results are individual and depend on the clinical situation. Contraindications exist."}, "res.c1.t": {"ru": "Лечение кариеса жевательных зубов", "ky": "Чайноочу тиштердин кариесин дарылоо", "uz": "Chaynov tishlar kariesini davolash", "en": "Cavity treatment, chewing teeth"}, "res.c1.d": {"ru": "Тёмные фиссуры убраны, анатомия зубов восстановлена под изоляцией коффердамом.", "ky": "Кара фиссуралар тазаланып, тиштердин анатомиясы коффердам менен изоляцияланып калыбына келтирилди.", "uz": "Qora fissuralar tozalandi, tishlar anatomiyasi koferdam ostida tiklandi.", "en": "Dark fissures cleaned and tooth anatomy rebuilt under rubber dam isolation."}, "res.c2.t": {"ru": "Несъёмный протез на 4 имплантах", "ky": "4 имплантка туруктуу протез", "uz": "4 ta implantdagi qo‘zg‘almas protez", "en": "Fixed bridge on 4 implants"}, "res.c2.d": {"ru": "Верхняя челюсть: четыре импланта и цельный мостовидный протез, закреплённый винтами.", "ky": "Үстүнкү жаак: төрт имплант жана винт менен бекитилген бүтүн көпүрө протез.", "uz": "Yuqori jag‘: to‘rtta implant va vintlar bilan mahkamlangan yaxlit ko‘prik protez.", "en": "Upper jaw: four implants and a single screw-retained bridge."}, "res.c3.t": {"ru": "Санация обеих челюстей", "ky": "Эки жаакты санациялоо", "uz": "Ikkala jag‘ni sanatsiya qilish", "en": "Full-mouth restoration"}, "res.c3.d": {"ru": "Лечение множественного кариеса на верхней и нижней челюсти: чистые гладкие жевательные поверхности.", "ky": "Үстүнкү жана астыңкы жаактагы көп кариести дарылоо: таза жана жылмакай чайноо беттери.", "uz": "Yuqori va pastki jag‘dagi ko‘p kariesni davolash: toza va silliq chaynov yuzalari.", "en": "Treatment of multiple cavities in both jaws: clean, smooth chewing surfaces."}, "res.c4.t": {"ru": "Имплантация: этапы операции", "ky": "Имплантация: операция этаптары", "uz": "Implantatsiya: operatsiya bosqichlari", "en": "Implant surgery: step by step"}, "res.c4.d": {"ru": "Четыре кадра хирургического протокола — от разрушенных корней до установленных имплантов.", "ky": "Хирургиялык протоколдун төрт кадры — бузулган тамырлардан орнотулган имплантка чейин.", "uz": "Jarrohlik protokolining to‘rt kadri — buzilgan ildizlardan o‘rnatilgan implantlargacha.", "en": "Four frames of the surgical protocol, from broken-down roots to placed implants."}, "res.s1": {"ru": "Разрушенные корни", "ky": "Бузулган тамырлар", "uz": "Buzilgan ildizlar", "en": "Broken-down roots"}, "res.s2": {"ru": "Подготовка ложа в кости", "ky": "Сөөктө орун даярдоо", "uz": "Suyakda o‘rin tayyorlash", "en": "Preparing the bone bed"}, "res.s3": {"ru": "Импланты установлены", "ky": "Имплант орнотулду", "uz": "Implantlar o‘rnatildi", "en": "Implants placed"}, "res.s4": {"ru": "Формирователи десны", "ky": "Милди калыптоочулар", "uz": "Milk shakllantirgichlar", "en": "Healing abutments"}, "edu.title": {"ru": "Образование и сертификаты", "ky": "Билими жана сертификаттар", "uz": "Ta’lim va sertifikatlar", "en": "Education & certificates"}, "edu.intro": {"ru": "Документы об образовании и повышении квалификации.", "ky": "Билими жана квалификациясын жогорулатуу документтери.", "uz": "Ta’lim va malaka oshirish hujjatlari.", "en": "Education and continuing-training records."}, "edu.1.y": {"ru": "2015–2020", "ky": "2015–2020", "uz": "2015–2020", "en": "2015–2020"}, "edu.1.t": {"ru": "Кыргызско-Российский Славянский университет", "ky": "Кыргыз-Орус Славян университети", "uz": "Qirg‘iz-Rus Slavyan universiteti", "en": "Kyrgyz-Russian Slavic University"}, "edu.1.d": {"ru": "Высшее образование", "ky": "Жогорку билим", "uz": "Oliy ta’lim", "en": "Higher education"}, "edu.2.y": {"ru": "2020–2022", "ky": "2020–2022", "uz": "2020–2022", "en": "2020–2022"}, "edu.2.t": {"ru": "Кыргызская государственная медицинская академия", "ky": "Кыргыз мамлекеттик медициналык академиясы", "uz": "Qirg‘iziston davlat tibbiyot akademiyasi", "en": "Kyrgyz State Medical Academy"}, "edu.2.d": {"ru": "Ординатура", "ky": "Ординатура", "uz": "Ordinatura", "en": "Residency"}, "edu.3.y": {"ru": "За рубежом", "ky": "Чет өлкөдө", "uz": "Xorijda", "en": "Abroad"}, "edu.3.t": {"ru": "Москва · Турция · Ташкент", "ky": "Москва · Түркия · Ташкент", "uz": "Moskva · Turkiya · Toshkent", "en": "Moscow · Turkey · Tashkent"}, "edu.3.d": {"ru": "Повышение квалификации", "ky": "Квалификацияны жогорулатуу", "uz": "Malaka oshirish", "en": "Continuing training"}, "cert.title": {"ru": "Сертификаты", "ky": "Сертификаттар", "uz": "Sertifikatlar", "en": "Certificates"}, "cert.kind": {"ru": "Повышение квалификации", "ky": "Квалификацияны жогорулатуу", "uz": "Malaka oshirish", "en": "Continuing training"}, "cert.moscow": {"ru": "Москва", "ky": "Москва", "uz": "Moskva", "en": "Moscow"}, "cert.turkey": {"ru": "Турция", "ky": "Түркия", "uz": "Turkiya", "en": "Turkey"}, "cert.tashkent": {"ru": "Ташкент", "ky": "Ташкент", "uz": "Toshkent", "en": "Tashkent"}, "cert.resid": {"ru": "Диплом ординатуры", "ky": "Ординатура диплому", "uz": "Ordinatura diplomi", "en": "Residency diploma"}, "cert.soon": {"ru": "Скан документа", "ky": "Документтин скану", "uz": "Hujjat skani", "en": "Document scan"}, "cert.open": {"ru": "Открыть", "ky": "Ачуу", "uz": "Ochish", "en": "Open"}, "offer.title": {"ru": "Скидки и бонусы", "ky": "Арзандатуулар жана бонустар", "uz": "Chegirmalar va bonuslar", "en": "Offers & rewards"}, "offer.intro": {"ru": "Назовите промокод при записи — он применится к вашему визиту.", "ky": "Жазылганда промокодду көрсөтүңүз — ал визитиңизге колдонулат.", "uz": "Yozilayotganda promokodni ko‘rsating — u tashrifingizga qo‘llanadi.", "en": "Enter a promo code when booking and it applies to your visit."}, "offer.1.t": {"ru": "Бесплатная консультация", "ky": "Акысыз консультация", "uz": "Bepul maslahat", "en": "Free consultation"}, "offer.1.d": {"ru": "Осмотр и план лечения при первой записи через сайт.", "ky": "Сайт аркылуу биринчи жазылууда кароо жана дарылоо планы.", "uz": "Sayt orqali birinchi yozilishda ko‘rik va davolash rejasi.", "en": "Exam and treatment plan on your first booking through the site."}, "offer.1.b": {"ru": "0", "ky": "0", "uz": "0", "en": "0"}, "offer.2.t": {"ru": "Семейная скидка", "ky": "Үй-бүлөлүк арзандатуу", "uz": "Oilaviy chegirma", "en": "Family discount"}, "offer.2.d": {"ru": "−10% на лечение, если записываются двое и более членов семьи.", "ky": "Үй-бүлөдөн эки жана андан көп киши жазылса, дарылоого −10%.", "uz": "Oiladan ikki va undan ortiq kishi yozilsa, davolashga −10%.", "en": "−10% on treatment when two or more family members book."}, "offer.2.b": {"ru": "−10%", "ky": "−10%", "uz": "−10%", "en": "−10%"}, "offer.3.t": {"ru": "Приведи друга", "ky": "Досуңду алып кел", "uz": "Do‘stingni olib kel", "en": "Bring a friend"}, "offer.3.d": {"ru": "Бонус на следующий визит вам и вашему другу.", "ky": "Кийинки визитке сизге да, досуңузга да бонус.", "uz": "Keyingi tashrifga sizga ham, do‘stingizga ham bonus.", "en": "A bonus on the next visit for you and your friend."}, "offer.3.b": {"ru": "+ бонус", "ky": "+ бонус", "uz": "+ bonus", "en": "+ bonus"}, "offer.code": {"ru": "Промокод", "ky": "Промокод", "uz": "Promokod", "en": "Promo code"}, "loy.title": {"ru": "Клуб «Улыбка»", "ky": "«Жылмаюу» клубу", "uz": "«Tabassum» klubi", "en": "Smile Club"}, "loy.intro": {"ru": "Чем чаще вы приходите, тем выше скидка на следующее лечение. Прогресс виден в личном кабинете.", "ky": "Канчалык көп келсеңиз, кийинки дарылоого арзандатуу ошончолук жогору. Жыйынтыгы жеке кабинетте көрүнөт.", "uz": "Qancha ko‘p kelsangiz, keyingi davolashga chegirma shuncha yuqori. Natija shaxsiy kabinetda ko‘rinadi.", "en": "The more often you visit, the bigger the discount on future treatment. Track progress in your account."}, "loy.l1": {"ru": "Старт", "ky": "Старт", "uz": "Start", "en": "Start"}, "loy.l2": {"ru": "Постоянный", "ky": "Туруктуу", "uz": "Doimiy", "en": "Regular"}, "loy.l3": {"ru": "Друг клиники", "ky": "Клиниканын досу", "uz": "Klinika do‘sti", "en": "Clinic friend"}, "loy.visits": {"ru": "визитов", "ky": "визит", "uz": "tashrif", "en": "visits"}, "promo.ph": {"ru": "Например, WELCOME", "ky": "Мисалы, WELCOME", "uz": "Masalan, WELCOME", "en": "E.g. WELCOME"}, "promo.apply": {"ru": "Применить", "ky": "Колдонуу", "uz": "Qo‘llash", "en": "Apply"}, "promo.welcome": {"ru": "Применено: бесплатная консультация", "ky": "Колдонулду: акысыз консультация", "uz": "Qo‘llandi: bepul maslahat", "en": "Applied: free consultation"}, "promo.family10": {"ru": "Применено: семейная скидка −10%", "ky": "Колдонулду: үй-бүлөлүк арзандатуу −10%", "uz": "Qo‘llandi: oilaviy chegirma −10%", "en": "Applied: family discount −10%"}, "promo.friend": {"ru": "Применено: бонус «Приведи друга»", "ky": "Колдонулду: «Досуңду алып кел» бонусу", "uz": "Qo‘llandi: «Do‘stingni olib kel» bonusi", "en": "Applied: Bring-a-friend bonus"}, "promo.bad": {"ru": "Такого промокода нет. Проверьте написание.", "ky": "Мындай промокод жок. Жазылышын текшериңиз.", "uz": "Bunday promokod yo‘q. Yozilishini tekshiring.", "en": "No such code. Check the spelling."}, "book.title": {"ru": "Запись на приём", "ky": "Кабыл алууга жазылуу", "uz": "Qabulga yozilish", "en": "Book an appointment"}, "book.intro": {"ru": "Оставьте заявку — доктор подтвердит время сообщением или звонком.", "ky": "Өтүнмө калтырыңыз — доктор убакытты билдирүү же чалуу менен ырастайт.", "uz": "Ariza qoldiring — doktor vaqtni xabar yoki qo‘ng‘iroq bilan tasdiqlaydi.", "en": "Leave a request and the doctor will confirm the time by message or call."}, "book.name": {"ru": "Ваше имя", "ky": "Атыңыз", "uz": "Ismingiz", "en": "Your name"}, "book.phone": {"ru": "Телефон", "ky": "Телефон", "uz": "Telefon", "en": "Phone"}, "book.svc": {"ru": "Что беспокоит", "ky": "Эмне тынчсыздандырат", "uz": "Nima bezovta qiladi", "en": "What do you need"}, "book.date": {"ru": "Желаемая дата", "ky": "Каалаган күн", "uz": "Qulay sana", "en": "Preferred date"}, "book.time": {"ru": "Время", "ky": "Убакыт", "uz": "Vaqt", "en": "Time"}, "book.comment": {"ru": "Комментарий (необязательно)", "ky": "Комментарий (милдеттүү эмес)", "uz": "Izoh (ixtiyoriy)", "en": "Comment (optional)"}, "book.consent": {"ru": "Согласен на обработку персональных данных", "ky": "Жеке маалыматтарды иштетүүгө макулмун", "uz": "Shaxsiy ma’lumotlarni qayta ishlashga roziman", "en": "I agree to the processing of my personal data"}, "book.submit": {"ru": "Отправить заявку", "ky": "Өтүнмө жөнөтүү", "uz": "Ariza yuborish", "en": "Send request"}, "book.err": {"ru": "Заполните имя, телефон и отметьте согласие.", "ky": "Атыңызды, телефонду толтуруп, макулдукту белгилеңиз.", "uz": "Ism, telefonni to‘ldiring va rozilikni belgilang.", "en": "Fill in name and phone and tick the consent box."}, "book.ok.t": {"ru": "Заявка принята", "ky": "Өтүнмө кабыл алынды", "uz": "Ariza qabul qilindi", "en": "Request received"}, "book.ok.d": {"ru": "Чтобы доктор увидел её сразу, отправьте её в мессенджер одним нажатием.", "ky": "Доктор дароо көрүшү үчүн, аны мессенджерге бир басуу менен жөнөтүңүз.", "uz": "Doktor darhol ko‘rishi uchun uni messenjerga bir bosishda yuboring.", "en": "To make sure the doctor sees it right away, send it to a messenger in one tap."}, "book.tg": {"ru": "Отправить в Telegram", "ky": "Telegram аркылуу жөнөтүү", "uz": "Telegram orqali yuborish", "en": "Send via Telegram"}, "book.wa": {"ru": "Отправить в WhatsApp", "ky": "WhatsApp аркылуу жөнөтүү", "uz": "WhatsApp orqali yuborish", "en": "Send via WhatsApp"}, "book.another": {"ru": "Новая заявка", "ky": "Жаңы өтүнмө", "uz": "Yangi ariza", "en": "New request"}, "book.any": {"ru": "Не знаю, нужна консультация", "ky": "Билбейм, консультация керек", "uz": "Bilmayman, maslahat kerak", "en": "Not sure, need a consultation"}, "book.side.t": {"ru": "Что будет дальше", "ky": "Кийин эмне болот", "uz": "Keyin nima bo‘ladi", "en": "What happens next"}, "book.side.1": {"ru": "Доктор подтвердит время", "ky": "Доктор убакытты ырастайт", "uz": "Doktor vaqtni tasdiqlaydi", "en": "The doctor confirms a time"}, "book.side.2": {"ru": "Осмотр и план лечения", "ky": "Кароо жана дарылоо планы", "uz": "Ko‘rik va davolash rejasi", "en": "Exam and treatment plan"}, "book.side.3": {"ru": "Лечение по этапам, без сюрпризов в цене", "ky": "Этап-этап менен дарылоо, баада күтүүсүз жагдайсыз", "uz": "Bosqichma-bosqich davolash, narxda kutilmagan holatlarsiz", "en": "Treatment in stages, no surprises in price"}, "cab.title": {"ru": "Личный кабинет пациента", "ky": "Бейтаптын жеке кабинети", "uz": "Bemorning shaxsiy kabineti", "en": "Patient account"}, "cab.intro": {"ru": "Ваши записи, бонусы и скидки в одном месте.", "ky": "Жазылууларыңыз, бонустар жана арзандатуулар бир жерде.", "uz": "Yozilishlaringiz, bonuslar va chegirmalar bir joyda.", "en": "Your bookings, bonuses and discounts in one place."}, "cab.login.t": {"ru": "Вход", "ky": "Кирүү", "uz": "Kirish", "en": "Sign in"}, "cab.login.btn": {"ru": "Войти", "ky": "Кирүү", "uz": "Kirish", "en": "Sign in"}, "cab.hello": {"ru": "Здравствуйте", "ky": "Саламатсызбы", "uz": "Assalomu alaykum", "en": "Hello"}, "cab.tab.visits": {"ru": "Записи", "ky": "Жазылуулар", "uz": "Yozilishlar", "en": "Bookings"}, "cab.tab.bonus": {"ru": "Бонусы", "ky": "Бонустар", "uz": "Bonuslar", "en": "Rewards"}, "cab.tab.profile": {"ru": "Профиль", "ky": "Профиль", "uz": "Profil", "en": "Profile"}, "cab.empty": {"ru": "Записей пока нет.", "ky": "Азырынча жазылуу жок.", "uz": "Hozircha yozilish yo‘q.", "en": "No bookings yet."}, "cab.emptyBtn": {"ru": "Записаться", "ky": "Жазылуу", "uz": "Yozilish", "en": "Book now"}, "cab.status.new": {"ru": "Ожидает подтверждения", "ky": "Ырастоо күтүлүүдө", "uz": "Tasdiqlanishi kutilmoqda", "en": "Awaiting confirmation"}, "cab.status.cancel": {"ru": "Отменено", "ky": "Жокко чыгарылды", "uz": "Bekor qilindi", "en": "Cancelled"}, "cab.cancel": {"ru": "Отменить", "ky": "Жокко чыгаруу", "uz": "Bekor qilish", "en": "Cancel"}, "cab.level": {"ru": "Ваш уровень", "ky": "Сиздин деңгээл", "uz": "Sizning darajangiz", "en": "Your level"}, "cab.discount": {"ru": "Скидка на лечение", "ky": "Дарылоого арзандатуу", "uz": "Davolashga chegirma", "en": "Treatment discount"}, "cab.toNext": {"ru": "До следующего уровня", "ky": "Кийинки деңгээлге чейин", "uz": "Keyingi darajagacha", "en": "To next level"}, "cab.maxLevel": {"ru": "Максимальный уровень", "ky": "Максималдуу деңгээл", "uz": "Eng yuqori daraja", "en": "Top level"}, "cab.ref.t": {"ru": "Ваш код для друзей", "ky": "Достор үчүн кодуңуз", "uz": "Do‘stlar uchun kodingiz", "en": "Your code for friends"}, "cab.ref.d": {"ru": "Друг называет его при записи — бонус получаете оба.", "ky": "Досуңуз жазылганда аны айтат — экөөңүз тең бонус аласыздар.", "uz": "Do‘stingiz yozilganda uni aytadi — ikkalangiz ham bonus olasiz.", "en": "Your friend says it when booking and you both get a bonus."}, "cab.copy": {"ru": "Копировать", "ky": "Көчүрүү", "uz": "Nusxalash", "en": "Copy"}, "cab.copied": {"ru": "Скопировано", "ky": "Көчүрүлдү", "uz": "Nusxalandi", "en": "Copied"}, "cab.visits": {"ru": "Подтверждённых визитов", "ky": "Ырасталган визиттер", "uz": "Tasdiqlangan tashriflar", "en": "Confirmed visits"}, "cab.logout": {"ru": "Выйти", "ky": "Чыгуу", "uz": "Chiqish", "en": "Sign out"}, "cab.save": {"ru": "Сохранить", "ky": "Сактоо", "uz": "Saqlash", "en": "Save"}, "cab.saved": {"ru": "Сохранено", "ky": "Сакталды", "uz": "Saqlandi", "en": "Saved"}, "cab.note": {"ru": "Демо-режим: данные хранятся только в этом браузере.", "ky": "Демо режим: маалымат ушул браузерде гана сакталат.", "uz": "Demo rejim: ma’lumotlar faqat shu brauzerda saqlanadi.", "en": "Demo mode: data is stored in this browser only."}, "cab.close": {"ru": "Закрыть", "ky": "Жабуу", "uz": "Yopish", "en": "Close"}, "faq.title": {"ru": "Частые вопросы", "ky": "Көп берилүүчү суроолор", "uz": "Ko‘p so‘raladigan savollar", "en": "Frequently asked questions"}, "faq.1.q": {"ru": "Будет ли больно?", "ky": "Оорутабы?", "uz": "Og‘riydimi?", "en": "Will it hurt?"}, "faq.1.a": {"ru": "Лечение проводится под местной анестезией. Если вы волнуетесь, скажите об этом — подберём спокойный темп и порядок работы.", "ky": "Дарылоо жергиликтүү наркоз менен жүргүзүлөт. Тынчсызданып жатсаңыз, айтыңыз — тынч темп жана иштөө тартибин тандайбыз.", "uz": "Davolash mahalliy og‘riqsizlantirish ostida o‘tadi. Xavotir bo‘lsangiz, ayting — sokin sur’at va tartibni tanlaymiz.", "en": "Treatment is done under local anesthesia. If you feel anxious, tell us and we will choose a calm pace and order of work."}, "faq.2.q": {"ru": "Как проходит первый приём?", "ky": "Биринчи кабыл алуу кандай өтөт?", "uz": "Birinchi qabul qanday o‘tadi?", "en": "What happens at the first visit?"}, "faq.2.a": {"ru": "Осмотр, при необходимости снимок и разговор о ваших целях. В конце вы получаете план: этапы, сроки и стоимость.", "ky": "Кароо, зарыл болсо сүрөт жана максаттарыңыз тууралуу сүйлөшүү. Аягында план аласыз: этаптар, мөөнөттөр жана баасы.", "uz": "Ko‘rik, kerak bo‘lsa rentgen va maqsadlaringiz haqida suhbat. Oxirida reja olasiz: bosqichlar, muddatlar va narx.", "en": "An exam, an X-ray if needed and a talk about your goals. You leave with a plan: stages, timing and cost."}, "faq.3.q": {"ru": "Как обеспечена стерильность?", "ky": "Стерилдүүлүк кантип камсыздалат?", "uz": "Sterillik qanday ta’minlanadi?", "en": "How is sterility ensured?"}, "faq.3.a": {"ru": "Инструменты вскрываются из стерильных упаковок, доктор работает в перчатках и маске, одноразовые материалы используются там, где это положено.", "ky": "Шаймандар стерилдүү таңгактан ачылат, доктор кол кап жана маска менен иштейт, бир жолку материалдар колдонула турган жерде колдонулат.", "uz": "Asboblar steril qadoqdan ochiladi, doktor qo‘lqop va niqobda ishlaydi, bir martalik materiallar kerak joyda ishlatiladi.", "en": "Instruments are opened from sterile packs, the doctor works in gloves and a mask, and single-use materials are used where appropriate."}, "faq.4.q": {"ru": "Сколько занимает имплантация?", "ky": "Имплантация канча убакыт алат?", "uz": "Implantatsiya qancha vaqt oladi?", "en": "How long does an implant take?"}, "faq.4.a": {"ru": "Зависит от ситуации. Сама установка занимает не весь день, а приживление обычно длится несколько месяцев. Сроки назовём после осмотра.", "ky": "Кырдаалга жараша. Орнотуу бир күн албайт, ал эми бекемделүү адатта бир нече ай созулат. Мөөнөттөрдү кароодон кийин айтабыз.", "uz": "Holatga bog‘liq. O‘rnatishning o‘zi butun kunni olmaydi, qotishi odatda bir necha oy davom etadi. Muddatni ko‘rikdan so‘ng aytamiz.", "en": "It depends on the case. Placement itself doesn’t take all day, while healing usually takes a few months. We will give timing after the exam."}, "faq.5.q": {"ru": "Сколько это стоит?", "ky": "Канча турат?", "uz": "Qancha turadi?", "en": "How much does it cost?"}, "faq.5.a": {"ru": "Цена зависит от объёма работы и материалов. После осмотра вы получаете письменный план с суммой, и мы не меняем её без вашего согласия.", "ky": "Баасы иштин көлөмүнө жана материалдарга жараша. Кароодон кийин сумма жазылган план аласыз, ал сиздин макулдугуңузсуз өзгөрбөйт.", "uz": "Narx ish hajmi va materiallarga bog‘liq. Ko‘rikdan so‘ng summa ko‘rsatilgan yozma reja olasiz, u sizning roziligingizsiz o‘zgarmaydi.", "en": "Price depends on the amount of work and materials. After the exam you get a written plan with the sum, and it doesn’t change without your consent."}, "faq.6.q": {"ru": "Можно ли записаться на узбекском или кыргызском?", "ky": "Өзбекче же кыргызча жазылууга болобу?", "uz": "O‘zbek yoki qirg‘iz tilida yozilsa bo‘ladimi?", "en": "Can I book in Uzbek or Kyrgyz?"}, "faq.6.a": {"ru": "Да. Сайт, заявка и сообщения работают на кыргызском, узбекском, русском и английском языках.", "ky": "Ооба. Сайт, өтүнмө жана билдирүүлөр кыргыз, өзбек, орус жана англис тилдеринде иштейт.", "uz": "Ha. Sayt, ariza va xabarlar qirg‘iz, o‘zbek, rus va ingliz tillarida ishlaydi.", "en": "Yes. The site, the request and messages work in Kyrgyz, Uzbek, Russian and English."}, "contact.title": {"ru": "Контакты", "ky": "Байланыш", "uz": "Aloqa", "en": "Contacts"}, "contact.addr.l": {"ru": "Адрес", "ky": "Дарек", "uz": "Manzil", "en": "Address"}, "contact.addr.v": {"ru": "с. Уч-Коргон, Кыргызстан", "ky": "Үч-Коргон айылы, Кыргызстан", "uz": "Uch-Qo‘rg‘on qishlog‘i, Qirg‘iziston", "en": "Uch-Korgon village, Kyrgyzstan"}, "contact.hours.l": {"ru": "Часы приёма", "ky": "Кабыл алуу убактысы", "uz": "Qabul vaqti", "en": "Hours"}, "contact.hours.v": {"ru": "Пн–Сб, по записи", "ky": "Дш–Иш, жазылуу боюнча", "uz": "Du–Sh, yozilish bo‘yicha", "en": "Mon–Sat, by appointment"}, "contact.phone.l": {"ru": "Телефон", "ky": "Телефон", "uz": "Telefon", "en": "Phone"}, "contact.map": {"ru": "Открыть на карте", "ky": "Картадан ачуу", "uz": "Xaritada ochish", "en": "Open on the map"}, "contact.write": {"ru": "Написать", "ky": "Жазуу", "uz": "Yozish", "en": "Message"}, "contact.call": {"ru": "Позвонить", "ky": "Чалуу", "uz": "Qo‘ng‘iroq", "en": "Call"}, "foot.disc": {"ru": "Имеются противопоказания. Необходима консультация специалиста. Информация на сайте не заменяет очный приём.", "ky": "Каршы көрсөтмөлөр бар. Адис менен консультация зарыл. Сайттагы маалымат очно кабыл алууну алмаштырбайт.", "uz": "Qarshi ko‘rsatmalar mavjud. Mutaxassis maslahati zarur. Saytdagi ma’lumot yuzma-yuz qabulni almashtirmaydi.", "en": "Contraindications exist. Consult a specialist. Information on this site does not replace an in-person visit."}, "foot.rights": {"ru": "Все права защищены", "ky": "Бардык укуктар корголгон", "uz": "Barcha huquqlar himoyalangan", "en": "All rights reserved"}, "skip": {"ru": "К содержимому", "ky": "Мазмунга өтүү", "uz": "Mazmunga o‘tish", "en": "Skip to content"}, "book.promo": {"ru": "Промокод", "ky": "Промокод", "uz": "Promokod", "en": "Promo code"}, "cab.noprofile": {"ru": "Введите имя и телефон.", "ky": "Атыңызды жана телефонду киргизиңиз.", "uz": "Ism va telefonni kiriting.", "en": "Enter your name and phone."}, "res.intro2": {"ru": "Реальные клинические случаи доктора: состояние до лечения и результат.", "ky": "Доктордун чыныгы клиникалык учурлары: дарылоого чейинки абал жана жыйынтык.", "uz": "Doktorning haqiqiy klinik holatlari: davolashdan oldingi holat va natija.", "en": "Real clinical cases from the doctor’s practice: before treatment and the result."}, "cat.diag": {"ru": "Диагностика", "ky": "Диагностика", "uz": "Diagnostika", "en": "Diagnostics"}, "cat.ther": {"ru": "Лечение зубов", "ky": "Тиш дарылоо", "uz": "Tishlarni davolash", "en": "Tooth treatment"}, "cat.surg": {"ru": "Хирургия", "ky": "Хирургия", "uz": "Jarrohlik", "en": "Surgery"}, "cat.impl": {"ru": "Имплантация", "ky": "Имплантация", "uz": "Implantatsiya", "en": "Implants"}, "cat.ortho": {"ru": "Протезирование", "ky": "Протездөө", "uz": "Protezlash", "en": "Prosthetics"}, "cat.hyg": {"ru": "Гигиена и эстетика", "ky": "Гигиена жана эстетика", "uz": "Gigiena va estetika", "en": "Hygiene & aesthetics"}, "p.d1": {"ru": "Первичная консультация, осмотр", "ky": "Алгачкы консультация, кароо", "uz": "Birlamchi maslahat, ko‘rik", "en": "First consultation and exam"}, "p.d2": {"ru": "Повторная консультация", "ky": "Кайталануучу консультация", "uz": "Takroriy maslahat", "en": "Follow-up consultation"}, "p.d3": {"ru": "Прицельный снимок", "ky": "Прицелдик сүрөт", "uz": "Nishonli rentgen", "en": "Dental X-ray (single)"}, "p.d4": {"ru": "Панорамный снимок", "ky": "Панорамалык сүрөт", "uz": "Panoramik rentgen", "en": "Panoramic X-ray"}, "p.t1": {"ru": "Лечение кариеса, пломба", "ky": "Кариести дарылоо, пломба", "uz": "Kariesni davolash, plomba", "en": "Cavity filling"}, "p.t2": {"ru": "Лечение глубокого кариеса", "ky": "Терең кариести дарылоо", "uz": "Chuqur kariesni davolash", "en": "Deep cavity treatment"}, "p.t3": {"ru": "Восстановление разрушенного зуба", "ky": "Бузулган тишти калыбына келтирүү", "uz": "Buzilgan tishni tiklash", "en": "Rebuilding a broken tooth"}, "p.t4": {"ru": "Лечение канала, 1 канал", "ky": "Каналды дарылоо, 1 канал", "uz": "Kanalni davolash, 1 kanal", "en": "Root canal, 1 canal"}, "p.t5": {"ru": "Лечение 2–3 каналов", "ky": "2–3 каналды дарылоо", "uz": "2–3 kanalni davolash", "en": "Root canal, 2–3 canals"}, "p.t6": {"ru": "Перелечивание каналов", "ky": "Каналдарды кайра дарылоо", "uz": "Kanallarni qayta davolash", "en": "Root canal retreatment"}, "p.s1": {"ru": "Удаление зуба, простое", "ky": "Тишти алуу, жөнөкөй", "uz": "Tishni olish, oddiy", "en": "Extraction, simple"}, "p.s2": {"ru": "Удаление зуба, сложное", "ky": "Тишти алуу, татаал", "uz": "Tishni olish, murakkab", "en": "Extraction, surgical"}, "p.s3": {"ru": "Удаление зуба мудрости", "ky": "Акыл тишин алуу", "uz": "Aql tishini olish", "en": "Wisdom tooth removal"}, "p.s4": {"ru": "Костная пластика", "ky": "Сөөк пластикасы", "uz": "Suyak plastikasi", "en": "Bone graft"}, "p.s5": {"ru": "Синус-лифтинг", "ky": "Синус-лифтинг", "uz": "Sinus-lifting", "en": "Sinus lift"}, "p.i1": {"ru": "Имплант, корейская система", "ky": "Имплант, корей системасы", "uz": "Implant, Koreya tizimi", "en": "Implant, Korean system"}, "p.i2": {"ru": "Имплант, премиум-система", "ky": "Имплант, премиум система", "uz": "Implant, premium tizim", "en": "Implant, premium system"}, "p.i3": {"ru": "Формирователь десны", "ky": "Милди калыптоочу", "uz": "Milk shakllantirgich", "en": "Healing abutment"}, "p.i4": {"ru": "Несъёмный протез на 4 имплантах", "ky": "4 имплантка туруктуу протез", "uz": "4 ta implantdagi qo‘zg‘almas protez", "en": "Fixed bridge on 4 implants"}, "p.o1": {"ru": "Коронка металлокерамика", "ky": "Металлокерамика коронка", "uz": "Metallokeramika koronka", "en": "Metal-ceramic crown"}, "p.o2": {"ru": "Коронка из циркония", "ky": "Цирконий коронка", "uz": "Sirkoniy koronka", "en": "Zirconia crown"}, "p.o3": {"ru": "Временная коронка", "ky": "Убактылуу коронка", "uz": "Vaqtinchalik koronka", "en": "Temporary crown"}, "p.o4": {"ru": "Циркониевая коронка на имплант", "ky": "Имплантка цирконий коронка", "uz": "Implantga sirkoniy koronka", "en": "Zirconia crown on implant"}, "p.h1": {"ru": "Профессиональная гигиена", "ky": "Кесипкөй гигиена", "uz": "Professional gigiena", "en": "Professional cleaning"}, "p.h2": {"ru": "Отбеливание", "ky": "Агартуу", "uz": "Oqartirish", "en": "Whitening"}, "p.h3": {"ru": "Герметизация фиссур, 1 зуб", "ky": "Фиссураларды жабуу, 1 тиш", "uz": "Fissuralarni germetizatsiya, 1 tish", "en": "Fissure sealing, per tooth"}, "p.h4": {"ru": "Фторирование", "ky": "Фторлоо", "uz": "Ftorlash", "en": "Fluoride treatment"}, "price.title": {"ru": "Услуги и цены", "ky": "Кызматтар жана баалар", "uz": "Xizmatlar va narxlar", "en": "Services & prices"}, "price.note": {"ru": "Цены ориентировочные для Баткенской области. Итоговую сумму врач называет после осмотра, письменно.", "ky": "Баалар Баткен облусу үчүн болжолдуу. Акыркы сумманы доктор кароодон кийин жазуу жүзүндө айтат.", "uz": "Narxlar Batken viloyati uchun taxminiy. Yakuniy summani doktor ko‘rikdan so‘ng yozma ravishda aytadi.", "en": "Prices are approximate for Batken region. The doctor gives the final sum in writing after the exam."}, "price.from": {"ru": "от", "ky": "баштап", "uz": "dan", "en": "from"}, "price.free": {"ru": "Бесплатно", "ky": "Акысыз", "uz": "Bepul", "en": "Free"}, "price.rate": {"ru": "Курс валют ориентировочный.", "ky": "Валюта курсу болжолдуу.", "uz": "Valyuta kursi taxminiy.", "en": "Exchange rates are approximate."}, "calc.title": {"ru": "Подбери лечение", "ky": "Дарылоону тандаңыз", "uz": "Davolashni tanlang", "en": "Build your estimate"}, "calc.sub": {"ru": "Отметьте зубы на схеме — получите примерную смету и приложите её к записи.", "ky": "Схемада тиштерди белгилеңиз — болжолдуу смета алып, аны жазылууга тиркеңиз.", "uz": "Sxemada tishlarni belgilang — taxminiy smeta oling va uni yozilishga biriktiring.", "en": "Mark teeth on the chart to get a rough estimate and attach it to your booking."}, "calc.what": {"ru": "Что с зубом", "ky": "Тиш кандай", "uz": "Tish qanday", "en": "What’s wrong"}, "st.pain": {"ru": "Болит", "ky": "Оорууда", "uz": "Og‘riyapti", "en": "Pain"}, "st.cavity": {"ru": "Кариес", "ky": "Кариес", "uz": "Karies", "en": "Cavity"}, "st.broken": {"ru": "Разрушен", "ky": "Бузулган", "uz": "Buzilgan", "en": "Broken"}, "st.missing": {"ru": "Нет зуба", "ky": "Тиш жок", "uz": "Tish yo‘q", "en": "Missing"}, "st.extract": {"ru": "Удалить", "ky": "Алуу керек", "uz": "Olish kerak", "en": "Extract"}, "st.clear": {"ru": "Стереть", "ky": "Өчүрүү", "uz": "O‘chirish", "en": "Erase"}, "calc.hint": {"ru": "Не знаете номер зуба? Отметьте примерно, врач уточнит.", "ky": "Тиштин номерин билбесеңиз, болжолдуу белгилеңиз, доктор тактайт.", "uz": "Tish raqamini bilmasangiz, taxminan belgilang, doktor aniqlaydi.", "en": "Not sure which tooth? Mark roughly; the doctor will confirm."}, "calc.empty": {"ru": "Отметьте хотя бы один зуб.", "ky": "Жок дегенде бир тишти белгилеңиз.", "uz": "Kamida bitta tishni belgilang.", "en": "Mark at least one tooth."}, "calc.total": {"ru": "Ориентировочно", "ky": "Болжолдуу", "uz": "Taxminan", "en": "Estimate"}, "calc.bonus": {"ru": "Бонус за регистрацию", "ky": "Каттоо бонусу", "uz": "Ro‘yxatdan o‘tish bonusi", "en": "Sign-up bonus"}, "calc.after": {"ru": "К оплате ориентировочно", "ky": "Болжолдуу төлөө", "uz": "Taxminiy to‘lov", "en": "Estimated to pay"}, "calc.attach": {"ru": "Записаться со сметой", "ky": "Смета менен жазылуу", "uz": "Smeta bilan yozilish", "en": "Book with this estimate"}, "calc.reset": {"ru": "Сбросить", "ky": "Тазалоо", "uz": "Tozalash", "en": "Reset"}, "calc.tooth": {"ru": "зуб", "ky": "тиш", "uz": "tish", "en": "tooth"}, "calc.up": {"ru": "Верхняя челюсть", "ky": "Үстүнкү жаак", "uz": "Yuqori jag‘", "en": "Upper jaw"}, "calc.low": {"ru": "Нижняя челюсть", "ky": "Астыңкы жаак", "uz": "Pastki jag‘", "en": "Lower jaw"}, "perk.title": {"ru": "Что вы получаете", "ky": "Эмне аласыз", "uz": "Nima olasiz", "en": "What you get"}, "perk.1.t": {"ru": "Бесплатная первая консультация", "ky": "Биринчи консультация акысыз", "uz": "Birinchi maslahat bepul", "en": "Free first consultation"}, "perk.1.d": {"ru": "Осмотр и план лечения без оплаты.", "ky": "Кароо жана дарылоо планы акысыз.", "uz": "Ko‘rik va davolash rejasi bepul.", "en": "Exam and treatment plan at no charge."}, "perk.2.t": {"ru": "300 сом за регистрацию", "ky": "Каттоо үчүн 300 сом", "uz": "Ro‘yxatdan o‘tish uchun 300 so‘m", "en": "300 som for signing up"}, "perk.2.d": {"ru": "Бонус списывается с любого лечения.", "ky": "Бонус каалаган дарылоодон эсептелет.", "uz": "Bonus har qanday davolashdan yechiladi.", "en": "The bonus is deducted from any treatment."}, "perk.3.t": {"ru": "−10% в месяц дня рождения", "ky": "Туулган күн айында −10%", "uz": "Tug‘ilgan kun oyida −10%", "en": "−10% in your birthday month"}, "perk.3.d": {"ru": "Укажите дату рождения при регистрации.", "ky": "Каттоодо туулган күндү көрсөтүңүз.", "uz": "Ro‘yxatdan o‘tishda tug‘ilgan sanani kiriting.", "en": "Add your birth date when you register."}, "perk.4.t": {"ru": "Семейная скидка −10%", "ky": "Үй-бүлөлүк арзандатуу −10%", "uz": "Oilaviy chegirma −10%", "en": "Family discount −10%"}, "perk.4.d": {"ru": "Если лечатся двое и более членов семьи.", "ky": "Үй-бүлөдөн эки жана андан көп киши дарыланса.", "uz": "Oiladan ikki va undan ortiq kishi davolansa.", "en": "When two or more family members are treated."}, "perk.5.t": {"ru": "Приведи друга: по 300 сом", "ky": "Досуңду алып кел: 300 сомдон", "uz": "Do‘st olib keling: 300 so‘mdan", "en": "Bring a friend: 300 som each"}, "perk.5.d": {"ru": "Друг вводит ваш код при регистрации, бонус получаете оба.", "ky": "Досуңуз каттоодо кодуңузду киргизет, экөөңүз тең бонус аласыздар.", "uz": "Do‘stingiz ro‘yxatdan o‘tishda kodingizni kiritadi, ikkalangiz bonus olasiz.", "en": "Your friend enters your code when registering; you both get the bonus."}, "auth.gate.t": {"ru": "Сначала создайте кабинет", "ky": "Алгач кабинет түзүңүз", "uz": "Avval kabinet yarating", "en": "Create your account first"}, "auth.gate.d": {"ru": "Так вы увидите время записи, сможете отменить визит и получите бонусы.", "ky": "Ошондо жазылуу убактысын көрүп, визитти жокко чыгара аласыз жана бонус аласыз.", "uz": "Shunda yozilish vaqtini ko‘rasiz, tashrifni bekor qila olasiz va bonus olasiz.", "en": "You will see your appointment time, cancel a visit and get your bonuses."}, "auth.reg.t": {"ru": "Регистрация", "ky": "Каттоо", "uz": "Ro‘yxatdan o‘tish", "en": "Sign up"}, "auth.login.t": {"ru": "Вход", "ky": "Кирүү", "uz": "Kirish", "en": "Sign in"}, "auth.name": {"ru": "Имя", "ky": "Аты", "uz": "Ism", "en": "Name"}, "auth.phone": {"ru": "Телефон", "ky": "Телефон", "uz": "Telefon", "en": "Phone"}, "auth.pin": {"ru": "PIN-код, 4 цифры", "ky": "PIN-код, 4 сан", "uz": "PIN-kod, 4 raqam", "en": "PIN, 4 digits"}, "auth.birth": {"ru": "Дата рождения (необязательно)", "ky": "Туулган күн (милдеттүү эмес)", "uz": "Tug‘ilgan sana (ixtiyoriy)", "en": "Birth date (optional)"}, "auth.friend": {"ru": "Код друга (необязательно)", "ky": "Досунун коду (милдеттүү эмес)", "uz": "Do‘st kodi (ixtiyoriy)", "en": "Friend’s code (optional)"}, "auth.reg.btn": {"ru": "Создать кабинет", "ky": "Кабинет түзүү", "uz": "Kabinet yaratish", "en": "Create account"}, "auth.login.btn": {"ru": "Войти", "ky": "Кирүү", "uz": "Kirish", "en": "Sign in"}, "auth.toLogin": {"ru": "Уже есть кабинет? Войти", "ky": "Кабинетиңиз барбы? Кирүү", "uz": "Kabinetingiz bormi? Kirish", "en": "Have an account? Sign in"}, "auth.toReg": {"ru": "Нет кабинета? Зарегистрироваться", "ky": "Кабинет жокпу? Катталуу", "uz": "Kabinet yo‘qmi? Ro‘yxatdan o‘ting", "en": "No account? Sign up"}, "auth.gift": {"ru": "Подарок: 300 сом и бесплатная консультация", "ky": "Белек: 300 сом жана акысыз консультация", "uz": "Sovg‘a: 300 so‘m va bepul maslahat", "en": "Gift: 300 som and a free consultation"}, "auth.err.fill": {"ru": "Заполните имя, телефон и PIN из 4 цифр.", "ky": "Атыңызды, телефонду жана 4 сандан турган PIN киргизиңиз.", "uz": "Ism, telefon va 4 raqamli PIN kiriting.", "en": "Enter name, phone and a 4-digit PIN."}, "auth.err.exists": {"ru": "Этот номер уже зарегистрирован. Войдите.", "ky": "Бул номер катталган. Кириңиз.", "uz": "Bu raqam ro‘yxatdan o‘tgan. Kiring.", "en": "This number is registered. Sign in."}, "auth.err.bad": {"ru": "Неверный номер или PIN.", "ky": "Номер же PIN туура эмес.", "uz": "Raqam yoki PIN noto‘g‘ri.", "en": "Wrong number or PIN."}, "book.svc2": {"ru": "Что нужно", "ky": "Эмне керек", "uz": "Nima kerak", "en": "What do you need"}, "book.sunday": {"ru": "По воскресеньям не принимаем. Выберите день с понедельника по субботу.", "ky": "Жекшембиде кабыл албайбыз. Дүйшөмбүдөн ишембиге чейин тандаңыз.", "uz": "Yakshanba kuni qabul yo‘q. Dushanbadan shanbagacha tanlang.", "en": "No visits on Sundays. Pick Monday to Saturday."}, "book.pick": {"ru": "Выберите дату и время.", "ky": "Күн жана убакытты тандаңыз.", "uz": "Sana va vaqtni tanlang.", "en": "Pick a date and time."}, "book.est": {"ru": "К записи приложена смета", "ky": "Жазылууга смета тиркелди", "uz": "Yozilishga smeta biriktirildi", "en": "Estimate attached"}, "book.estX": {"ru": "убрать", "ky": "алып салуу", "uz": "olib tashlash", "en": "remove"}, "bk.done": {"ru": "Вы записаны", "ky": "Сиз жазылдыңыз", "uz": "Siz yozildingiz", "en": "You are booked"}, "bk.cal": {"ru": "Добавить в календарь", "ky": "Календарга кошуу", "uz": "Kalendarga qo‘shish", "en": "Add to calendar"}, "bk.view": {"ru": "Мои записи", "ky": "Менин жазылууларым", "uz": "Mening yozilishlarim", "en": "My bookings"}, "cab.next": {"ru": "Ближайшая запись", "ky": "Эң жакынкы жазылуу", "uz": "Eng yaqin yozilish", "en": "Next appointment"}, "cab.today": {"ru": "сегодня", "ky": "бүгүн", "uz": "bugun", "en": "today"}, "cab.tomorrow": {"ru": "завтра", "ky": "эртең", "uz": "ertaga", "en": "tomorrow"}, "cab.inDays": {"ru": "через {n} дн.", "ky": "{n} күндөн кийин", "uz": "{n} kundan keyin", "en": "in {n} days"}, "cab.est": {"ru": "Смета", "ky": "Смета", "uz": "Smeta", "en": "Estimate"}, "cab.noEst": {"ru": "Смета не сохранена. Соберите её на схеме зубов.", "ky": "Смета сакталган жок. Аны тиш схемасында түзүңүз.", "uz": "Smeta saqlanmagan. Uni tish sxemasida tuzing.", "en": "No estimate saved. Build one on the tooth chart."}, "cab.balance": {"ru": "Бонусный баланс", "ky": "Бонус балансы", "uz": "Bonus balansi", "en": "Bonus balance"}, "cab.birth": {"ru": "Дата рождения", "ky": "Туулган күн", "uz": "Tug‘ilgan sana", "en": "Birth date"}, "cab.sum": {"ru": "Сумма", "ky": "Сумма", "uz": "Summa", "en": "Total"}};</script>
