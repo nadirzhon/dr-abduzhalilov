@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nadirzhon.github.io/dr-abduzhalilov/a/sitemap.xml
